@@ -1,4 +1,4 @@
-package recommendation.interrfaces;
+package recommendation.interfaces;
 
 public interface Item {
 	
