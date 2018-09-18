@@ -20,7 +20,7 @@ public class Movie implements Item {
 		this.id = info[0];
 		info[1]=info[1].replace("%2C", ",");
 		if(info[1].contains("(")) {
-			this.name = info[1].substring(0, info[1].indexOf("("));
+			this.name = info[1].substring(0, info[1].indexOf("(")-1);
 			int yearOfMovieStart = info[1].indexOf("(");
 			int yearOfMovieEnd = info[1].indexOf(")");
 			String yearOfMovie = info[1].substring((yearOfMovieStart + 1), yearOfMovieEnd);
@@ -31,11 +31,7 @@ public class Movie implements Item {
 			this.year = -1;
 		}
 		
-		this.genre = info[2].split("|");
-		
-		
-	
-		
+		this.genre = info[2].split("[|]");
 	}
 	
 	
@@ -45,19 +41,19 @@ public class Movie implements Item {
 		return this.name;
 	}
 	
-	private int getYear() {
+	public int getYear() {
 		return this.year;
 	}
 	
-	private String getId() {
+	public String getId() {
 		return this.id;
 	}
 	
-	private String [] getGenre() {
+	public String [] getGenre() {
 		return this.genre;
 	}
 	
-	private boolean hasGenre(String newGenre) {
+	public boolean hasGenre(String newGenre) {
 		for (int i=0 ; i < this.genre.length; i++) {
 		if (this.genre[i] == newGenre) {
 			return true;
