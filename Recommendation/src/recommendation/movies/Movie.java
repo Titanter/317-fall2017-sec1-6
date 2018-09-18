@@ -16,14 +16,15 @@ public class Movie implements Item {
 	
 	public Movie (String movieInfo ){
 		
-		String [] info = movieInfo.Split(,);
+		String [] info = movieInfo.split(",");
 		this.id = info[0];
 		info[1]=info[1].replace("%2C", ",");
-		if(info[1].Contains("(")) {
+		if(info[1].contains("(")) {
 			this.name = info[1].substring(0, info[1].indexOf("("));
 			int yearOfMovieStart = info[1].indexOf("(");
 			int yearOfMovieEnd = info[1].indexOf(")");
-			this.year = info[1].substring((yearOfmovieStart + 1), yearOfMovieEnd);
+			String yearOfMovie = info[1].substring((yearOfMovieStart + 1), yearOfMovieEnd);
+			this.year=Integer.parseInt(yearOfMovie);
 		}
 		else {
 			this.name = info[1];
