@@ -1,19 +1,33 @@
+
 /**
- * 
+ * movie class is used for getting and organizing information
+ * on movies 
+ * @author Alex Bellerive & Philip Maglieri
+ * @version 9/18/2018
  */
+
 package recommendation.movies;
 import recommendation.interfaces.Item;
 
-/**
- * @author Alex
- *
- */
+
+
 public class Movie implements Item {
+	/**
+	 * @param name movie title
+	 * @param year release year
+	 * @param id  id in document
+	 * @param genre type of movie
+	 */
+	
 	private String name;
 	private int year;
 	private String id;
 	private String [] genre;
 	
+	/**
+	 * 
+	 * @param movieInfo
+	 */
 	public Movie (String movieInfo ){
 		
 		String [] info = movieInfo.split(",");
@@ -36,26 +50,46 @@ public class Movie implements Item {
 	
 	
 	
-	
+	/**
+	 * 
+	 * @return movie title
+	 */
 	public String getName() {
 		return this.name;
 	}
-	
+	/**
+	 * 
+	 * @return release year
+	 */
 	public int getYear() {
 		return this.year;
 	}
+	
+	/**
+	 * 
+	 * @return movie id
+	 */
 	
 	public String getId() {
 		return this.id;
 	}
 	
+	/**
+	 * 
+	 * @return genres of movie in array
+	 */
 	public String [] getGenre() {
 		return this.genre;
 	}
 	
+	/**
+	 * 
+	 * @param newGenre
+	 * @return boolean if genre is in array
+	 */
 	public boolean hasGenre(String newGenre) {
 		for (int i=0 ; i < this.genre.length; i++) {
-		if (this.genre[i] == newGenre) {
+		if (this.genre[i].equals(newGenre) ) {
 			return true;
 		}
 		}
