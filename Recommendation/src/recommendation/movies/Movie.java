@@ -31,6 +31,9 @@ public class Movie implements Item {
 	public Movie (String movieInfo ){
 		
 		String [] info = movieInfo.split(",");
+		if(info.length!=3) {
+			throw new IllegalArgumentException("Not a valid movie format.");
+		}
 		this.id = info[0];
 		info[1]=info[1].replace("%2C", ",");
 		if(info[1].contains("(")) {
@@ -47,9 +50,6 @@ public class Movie implements Item {
 		
 		this.genre = info[2].split("[|]");
 	}
-	
-	
-	
 	/**
 	 * 
 	 * @return movie title

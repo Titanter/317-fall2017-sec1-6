@@ -12,10 +12,12 @@ public class MovieTest {
 	 * no file i/o yet
 	 */
 	public static void main(String[] args) {
-		String Movie1= ("11,American President%2C The (1995),Comedy|Drama|Romance");
-		String Movie2 =("1,Toy Story (1995),Adventure|Animation|Children|Comedy|Fantasy");
-		String Movie3 =("1,Toy Story ,Adventure|Animation|Children|Comedy|Fantasy");
+		
+		String Movie1 = ("11,American President%2C The (1995),Comedy|Drama|Romance");
+		String Movie2 = ("1,Toy Story (1995),Adventure|Animation|Children|Comedy|Fantasy");
+		String Movie3 = ("1,Toy Story ,Adventure|Animation|Children|Comedy|Fantasy");
 		 
+		
 		Movie test1 = new Movie (Movie1);
 		Movie test2 = new Movie (Movie2);
 		Movie test3 = new Movie (Movie3);
@@ -81,8 +83,10 @@ public class MovieTest {
 		//Supposed to be fail
 		else System.out.println("Has result: Fail");
 			
-
+		System.out.println("This next line is supposed to crash the constructor");
+		String constructorCrash = ("42 The Best Movie Ever (2018),Comedy|Action|Adventure");
+		Movie testFail = new Movie (constructorCrash);
 	}
-
-
+	
+	
 }
