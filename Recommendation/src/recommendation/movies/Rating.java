@@ -1,20 +1,20 @@
 package recommendation.movies;
 public class Rating {
-	/**
-	 * @param userId The users ID
-	 * @param movieId The movies ID
-	 * @param rating The rating of the movie
-	 */
+ /**
+  * @param userId The users ID
+  * @param movieId The movies ID
+  * @param rating The rating of the movie
+  */
   private String userId;
   private String movieId;
   private double rating;
   
-  	/*
-  	 * @param userId
-  	 * @param movieId
-  	 * @param rating
-  	 * 
-  	 */
+   /*
+    * @param userId
+    * @param movieId
+    * @param rating
+    * 
+    */
   public Rating(String userId, String movieId, double rating ){
     this.userId = userId;
     this.movieId = movieId;
@@ -23,22 +23,23 @@ public class Rating {
       throw new IllegalArgumentException ("rating must be within 0 and 10");
     }
   }
-  	/*
-  	 * @return userId
-  	 */
+   /*
+    * @return userId
+    */
   public String getUserId(){
     return this.userId;
   }
-	/*
-	 * @return movieId
-	 */
+ /*
+  * @return movieId
+  */
   public String getMovieId(){
     return this.movieId;
   }
-	/*
-	 * @return rating
-	 */
+ /*
+  * @return rating
+  */
   public double getRating(){
     return this.rating;
   }
 }
+//done
