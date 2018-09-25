@@ -4,47 +4,62 @@ import recommendation.movies.Rating;
 
 public class PopularRecommender{
 	
-	private Movie movies ;
-	private Rating ratings ;
+	private Movie [] movies ;
+	private Rating [] ratings ;
 	
 	
 	//setting the two fields so the constructor can assign them a value 
-	public PopularRecommender(Rating  rate, Movie  movie) {
-		this.ratings = rate ;
-		this.movies = movie ;
-		
-		
-	}
+	public PopularRecommender(Rating [] rate, Movie [] movie) {
 	
-	//helper Method getAverage Rating movie 
-	public double getAverageRatingMovie() {
-		//get the movie ID 
-		double average =0.0 ;
-		String movieId = this.movies.getId();
-		String s = this.ratings.getUserId(); 
-		int evaluation = 0 ;  //to count the number of rated movies 
-		
-		// trying to compare it with the Movie ID in the rating 
-		if (movieId.equals(s)){
-			//going inside the for loop if the movie id is the same
-			for (int i=0;i<this.ratings.getRating();i++) {
-				//adding all the rating of the movie inside the average variable 
-				average += PopularRecommender.this.ratings.getRating() ;
-				//evaluating the number of rating that this movie has 
-				evaluation++;
-			}
-			
-			average = average/evaluation ;
-		
+		//Ratings copy
+		Rating []  newRate = new Rating [rate.length];
+		for (int i=0;i<rate.length;i++) {
+			newRate[i] = rate[i]; 
 		}
-		//return the average of the movie that the user has called the method on
-		return average;
+		
+		//sorting algorithm to sort the Rating, and initialize it to the Rating attribute 
+		for (int i =0; i<rate.length; i++) {
+			Rating rating ;
+			for (int j=i+1;j<newRate.length;j++) {
+			if (newRate[i].getRating() > newRate[j].getRating()) {
+				//this will assign the rating to the rate variable 
+				rating = newRate[i];
+				newRate[i] = newRate [j];
+				newRate[j] = rating;
+				}	
+			}
+		this.ratings=newRate;
+		}
+		
+		
+		// movie Copy
+		Movie []  newMovie = new Movie [movie.length];
+		for (int i=0;i<movie.length;i++) {
+			newMovie[i] = movie[i]; 
+		}
+		
+		
+		for (int i =0; i<rate.length; i++) {
+			String movieID = rate[i].getMovieId();
+			for (int j=0;j < newMovie.length;j++ ) {
+				String movieID2 = newMovie[j].getId();
+				if (movieID.equals(movieID2)) {
+					Movie temp = newMovie[i];
+					newMovie[i] = newMovie[j];
+					newMovie[j] = temp;
+				}
+			}
+		}
+		this.movies=newMovie;
 	}
-
 	
 	
-	
-	
+	/**
+	 * 
+	 * @param userid User's ID member
+	 * @param n amount of movies user wants recommended
+	 * @return a Movie[] An array of Movies that the user hasn't rated yet
+	 */
 	public Movie[] recommend(String userid, int n) {
 
 		
@@ -109,6 +124,14 @@ public class PopularRecommender{
 		}
 		return returnedMovie;
 	}
+	
+	/**
+	 * 
+	 * @param userid User's ID member
+	 * @param genre A movie's genre
+	 * @returnAn Movie [] array of Movies that matches the user's given genre
+	 */
+	
 public Movie[] recommend(String userid, String genre) {
 		
 		int genreCount = 0;
