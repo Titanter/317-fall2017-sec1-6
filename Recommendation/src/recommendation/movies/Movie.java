@@ -47,8 +47,8 @@ public class Movie implements Item {
 			this.name = info[1];
 			this.year = -1;
 		}
+		this.genre= info[2].split("[|]");
 		
-		this.genre = info[2].split("[|]");
 	}
 	/**
 	 * 
@@ -79,7 +79,12 @@ public class Movie implements Item {
 	 * @return genres of movie in array
 	 */
 	public String [] getGenre() {
-		return this.genre;
+		String [] copyGenre = new String [this.genre.length];
+		for (int i=0; i< this.genre.length;i++) {
+			copyGenre[i]=this.genre[i];			
+		}
+		
+		return copyGenre;
 	}
 	
 	/**
@@ -87,7 +92,7 @@ public class Movie implements Item {
 	 * @param newGenre
 	 * @return boolean if genre is in array
 	 */
-	public boolean hasGenre(String newGenre) {
+	public boolean hasGenres(String newGenre) {
 		for (int i=0 ; i < this.genre.length; i++) {
 		if (this.genre[i].equals(newGenre) ) {
 			return true;
