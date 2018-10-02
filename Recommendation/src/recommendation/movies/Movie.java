@@ -21,7 +21,7 @@ public class Movie implements Item {
 	
 	private String name;
 	private int year;
-	private String id;
+	private int id;
 	private String [] genre;
 	
 	/**
@@ -34,7 +34,8 @@ public class Movie implements Item {
 		if(info.length!=3) {
 			throw new IllegalArgumentException("Not a valid movie format.");
 		}
-		this.id = info[0];
+		 
+		this.id = Integer.parseInt(info[0]);
 		info[1]=info[1].replace("%2C", ",");
 		if(info[1].contains("(")) {
 			this.name = info[1].substring(0, info[1].indexOf("(")-1);
@@ -70,7 +71,7 @@ public class Movie implements Item {
 	 * @return movie id
 	 */
 	
-	public String getId() {
+	public int getId() {
 		return this.id;
 	}
 	
