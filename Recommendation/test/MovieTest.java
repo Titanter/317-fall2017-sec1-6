@@ -68,8 +68,8 @@ public class MovieTest {
 			}
 		}
 		
-		boolean result = test1.hasGenre("Comedy");
-		boolean result2 = test1.hasGenre("Horror");
+		boolean result = test1.hasGenres("Comedy");
+		boolean result2 = test1.hasGenres("Horror");
 		if (result) 
 		{
 			System.out.println("Has result: Pass");

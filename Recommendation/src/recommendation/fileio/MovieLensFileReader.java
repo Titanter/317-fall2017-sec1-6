@@ -33,12 +33,12 @@ public class MovieLensFileReader
 		return moviesFound;
 	}
 	
-	public static Rating[] loadRatings(String path) 
+	public static Rating[] loadRatings(String path) throws IOException
 	{
 		Path pathSrc = Paths.get(path);
 		List<String> lines = Files.readAllLines(pathSrc);
 		
-		int numLines  = lines.size();
+		int numLines = lines.size();
 		Rating[] RatingsFound = new Rating[numLines];
 		
 		for (int i = 0; i < RatingsFound.length; i++ ) 
