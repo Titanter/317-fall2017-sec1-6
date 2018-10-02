@@ -1,4 +1,3 @@
-package recommendation.movies;
 public class Rating {
  /**
   * @param userId The users ID
@@ -15,14 +14,20 @@ public class Rating {
     * @param rating
     * 
     */
-  public Rating(String userId, String movieId, double rating ){
-    this.userId = userId;
-    this.movieId = movieId;
-    this.rating = rating;
+  public Rating(String data){
+    String[] fields = data.split(",");
+    if( fields.length < 0 || fields.length > 3){
+      throw new IllegalArgumentException("There are too many commas"); 
+    }
+    this.userId = fields[0];
+    this.movieId = fields[1];
+    this.rating = Double.parseDouble(fields[2]);
+
     if (rating > 10 || rating < 0 ){
       throw new IllegalArgumentException ("rating must be within 0 and 10");
     }
   }
+
    /*
     * @return userId
     */
