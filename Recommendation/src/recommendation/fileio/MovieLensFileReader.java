@@ -21,6 +21,8 @@ public class MovieLensFileReader
 	{
 		Path pathSrc = Paths.get(path);
 		List<String> lines = Files.readAllLines(pathSrc);
+		lines.remove(0);
+		//List <String>lines2=lines.remove(0);
 		
 		int numLines  = lines.size();
 		Movie[] moviesFound = new Movie[numLines];

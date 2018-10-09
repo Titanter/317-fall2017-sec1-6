@@ -25,7 +25,8 @@ public class Movie implements Item {
 	private String [] genre;
 	
 	/**
-	 * 
+	 * indexOf('[0-9])')
+	 * change movie year
 	 * @param movieInfo
 	 */
 	public Movie (String movieInfo ){
