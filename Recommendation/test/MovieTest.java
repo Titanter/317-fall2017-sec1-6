@@ -45,13 +45,13 @@ public class MovieTest {
 			System.out.println("Year: Fail");
 		}
 		
-		if (test2.getId().equals("1")) {
+		if (test2.getId() == 1) {
 			System.out.println("Id: Pass");
 		}
 		else {
 			System.out.println("Id: fail" );
 		}
-		if (!(test2.getId().equals("32"))) {
+		if (!(test2.getId()== 1)) {
 			System.out.println("Id: Fail");
 		}
 		
@@ -68,8 +68,8 @@ public class MovieTest {
 			}
 		}
 		
-		boolean result = test1.hasGenre("Comedy");
-		boolean result2 = test1.hasGenre("Horror");
+		boolean result = test1.hasGenres("Comedy");
+		boolean result2 = test1.hasGenres("Horror");
 		if (result) 
 		{
 			System.out.println("Has result: Pass");
