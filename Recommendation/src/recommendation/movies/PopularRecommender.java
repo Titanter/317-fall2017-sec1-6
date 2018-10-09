@@ -179,7 +179,7 @@ public Movie[] recommend(String userid, String genre) {
 		for(int i = 0; i < movies.length; i++) {
 			String movieId = movies[i].getId();
 			if(userid.equals(movieId)) {
-				if(movies[i].hasGenre(genre)) {
+				if(movies[i].hasGenres(genre)) {
 					genreCount++;
 				}
 			}
@@ -193,7 +193,7 @@ public Movie[] recommend(String userid, String genre) {
 		for(int i = 0; i < movies.length; i++) {
 			String movieId = movies[i].getId();
 			if(userid.equals(movieId)) {
-				if(movies[i].hasGenre(genre)) {
+				if(movies[i].hasGenres(genre)) {
 					GenreMovies[count] = movies[i];
 					}
 				}
