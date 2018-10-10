@@ -24,48 +24,34 @@ public class RecommenderApplication  {
 		Movie [] movies ;
 		try {
 			movies = MovieLensFileReader.loadMovies(moviePath);
-			
-			
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			throw new IllegalArgumentException("Invalid movie path entered.");
 		}
-		System.out.println(movies[0].getName());
+		//System.out.println(movies[0].getName());
 		System.out.println("Please enter the path to your ratings file.");
 		String ratingsPath = reader.next();
 		Rating [] rating;
 		try {
-			
-			rating = MovieLensFileReader.loadRatings(ratingsPath);
-			
+			rating = MovieLensFileReader.loadRatings(ratingsPath);	
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			throw new IllegalArgumentException("Invalid ratings path entered.");
 		}
 		
-		
-		
-		System.out.println("Which type of Recommendation would you like? Popular or Personal.");
-		
-		String recType = reader.next();
+
 		int userId = 0;
-		
 		while(true) 
 		{
+			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
+			String recType = reader.next();
 			System.out.println(" Please enter your user ID or a negative number to quit.");
 			userId = reader.nextInt();
 			if(userId < 0) {
 					return;
 			}
-			
 			System.out.println("Which genre of movie would you like to watch?");
-			String genreWanted = reader.next();
-			
-			
+			String genreWanted = reader.next();		
 		}
-		
-		
-
 	}
-
 }

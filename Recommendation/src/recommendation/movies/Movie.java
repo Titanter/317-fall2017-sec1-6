@@ -39,11 +39,11 @@ public class Movie implements Item {
 		this.id = Integer.parseInt(info[0]);
 		info[1]=info[1].replace("%2C", ",");
 		if(info[1].contains("(")) {
-			this.name = info[1].substring(0, info[1].indexOf("(")-1);
-			int yearOfMovieStart = info[1].indexOf("(");
-			int yearOfMovieEnd = info[1].indexOf(")");
+			int yearOfMovieEnd = info[1].lastIndexOf(")");
+			int yearOfMovieStart = (yearOfMovieEnd-5);
+			this.name = info[1].substring(0, yearOfMovieStart-1);
 			String yearOfMovie = info[1].substring((yearOfMovieStart + 1), yearOfMovieEnd);
-			this.year=Integer.parseInt(yearOfMovie);
+			this.year=Integer.parseInt(yearOfMovie.replaceAll("[^0-9]",""));
 		}
 		else {
 			this.name = info[1];
