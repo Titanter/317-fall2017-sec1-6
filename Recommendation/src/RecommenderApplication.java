@@ -33,12 +33,14 @@ public class RecommenderApplication  {
 		String ratingsPath = reader.next();
 		Rating [] rating;
 		try {
-			rating = MovieLensFileReader.loadRatings(ratingsPath);	
+			rating = MovieLensFileReader.loadRatings(ratingsPath);
+			//similaritiesCreator(rating);
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			throw new IllegalArgumentException("Invalid ratings path entered.");
 		}
 		
+		PersonalizedRecomender recommendations= new PersonalizedRecomender(movies,rating);
 
 		int userId = 0;
 		while(true) 
