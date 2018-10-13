@@ -31,8 +31,8 @@ public class RecommendationTest {
 		PopularRecommender test = new PopularRecommender(r,m);
 		
 		System.out.println();
-		Movie [] test1 = test.recommend("5", 5);
-		Movie [] test2 = test.recommend("1", genre2);
+		Movie [] test1 = test.recommend(5, 5);
+		Movie [] test2 = test.recommend(5, genre2);
 		for(int i=0; i<test1.length; i++) {
 		System.out.println(test1[i].getId());
 		//System.out.println(test2[0].hasGenre(genre2));
