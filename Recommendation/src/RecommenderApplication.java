@@ -45,7 +45,7 @@ public class RecommenderApplication  {
 		{
 			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
 			String recType = reader.next();
-			System.out.println(" Please enter your user ID or a negative number to quit.");
+			System.out.println("Please enter a user ID or a negative number to quit.");
 			userId = reader.nextInt();
 			if(userId < 0) {
 					return;
