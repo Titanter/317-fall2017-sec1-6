@@ -11,8 +11,9 @@ import recommendation.fileio.*;
 public class PersonalizedRecomender implements IMovieRecommender {
 
 	private double [][] similarities; // holds for each other user , like mostSimilarUser
-	int [] mostSimilarUser; // holds the most simlar userid based on person ratings
-	Rating[][] ratings; // holds each users rating for each movie they rated
+	private int [] mostSimilarUser; // holds the most simlar userid based on person ratings
+	private Rating[][] ratings; // holds each users rating for each movie they rated
+	
 	
 	public PersonalizedRecomender( Movie[] movies, Rating [] ratings ) {
 		this.similarities= similaritiesCalculator(ratings);
@@ -83,7 +84,18 @@ public class PersonalizedRecomender implements IMovieRecommender {
 		
 		
 	}
-	
+	/**
+	 * 		int numUsers = 0;
+		for (int i = 0; i<ratings.length; i++) {
+			if(numUsers < ratings[i].getUserId() ) {
+				numUsers++;
+			}
+		}
+		return numUsers;
+
+	 * 
+	 * 
+	 */
 	
 	
 	
