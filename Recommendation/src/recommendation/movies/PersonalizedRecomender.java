@@ -26,9 +26,11 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return similarity rating to each other userID
 	 */
 	private static double[][] similaritiesCalculator(Rating[] ratings) {
-		double[][] similaritiesFound;
+		//remove here to 
+		double[][] similaritiesFound= new double [2][3];
 		
 		return similaritiesFound;
+		// here this was created to remove compiler errors
 	}
 
 	/**
@@ -37,9 +39,10 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return all ratings made by userID for movies rated all the ratings of userid 1 is going to be in the array [1][...] 
 	 */
 	private static Rating [][] ratingByUser(Rating [] ratings){
-		Rating [] [] individualRatings;
-		
-		
+		// remove here to 
+		Rating [] [] individualRatings= new Rating [2][3];
+		return individualRatings;
+		// here this was created to remove compiler errors
 	}
 	
 	/**
@@ -48,9 +51,18 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return the ammount of total users found in the rating file
 	 */
 	
-	private static int countUsers(Rating[] ratings) {
-
+	public static int countUsers(Rating[] ratings) {
+		//At the moment i am assuming all the ratings for each user are grouped together  
+		int tempUserId=ratings[0].getUserId();
+		int counter=0;
 		
+		for (int i=1; i<ratings.length;i++) {
+			if (tempUserId != ratings[i].getUserId()) {
+				counter++;
+			}
+			tempUserId=ratings[i].getUserId();
+		}
+				return counter;
 	}
 	
 	/**
@@ -59,18 +71,23 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return most similar other userID for each userID
 	 */
 	private static int [] mostSimilarUser (double [][] similarUsers){
+		// remove here to 
+		int [] similar= {1,2};
 		
-		
-		
+		return similar; 
+		// here this was created to remove compiler errors
 	}
 	/**
 	 * @param int userId, int n
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one
 	 */
 	public Movie [] recommended (int userId, int n) {
-			
-		
-		
+		// remove here to 
+			Movie test= new Movie("place holder so a");
+			Movie test2= new Movie(" movie array can be made");
+		Movie [] recomended= {test,test2};
+		return recomended;
+		// here this was created to remove compiler errors
 	}
 	
 	
@@ -80,10 +97,15 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 */
 	
 	public Movie [] recommended (int userId,int n, String genre) {
-		
+		// remove here to 
+		Movie test= new Movie("place holder so a");
+		Movie test2= new Movie(" movie array can be made");
+	Movie [] recomended= {test,test2};
+	
+	return recomended;
+	// here this was created to remove compiler errors
 		
 	}
-	
 	
 	
 	
