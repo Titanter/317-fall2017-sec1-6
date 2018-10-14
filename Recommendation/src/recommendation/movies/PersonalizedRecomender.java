@@ -17,7 +17,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	private Movie [] movies;
 	
 	public PersonalizedRecomender( Movie[] movies, Rating [] ratings ) {
-		this.movies=movies;
+		this.movies = movies;
 		this.numUsers = countUsers(ratings);
 		this.ratings = ratingByUser(ratings);
 		this.similarities = similaritiesCalculator(ratings);
