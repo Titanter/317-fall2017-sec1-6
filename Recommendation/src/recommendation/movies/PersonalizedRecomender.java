@@ -12,13 +12,16 @@ public class PersonalizedRecomender implements IMovieRecommender {
 
 	private double [][] similarities; // holds for each other user , like mostSimilarUser
 	private int [] mostSimilarUser; // holds the most simlar userid based on person ratings
-	private Rating[][] ratings; // holds each users rating for each movie they rated
-	
+	private Rating [][] ratings; // holds each users rating for each movie they rated
+	private int numUsers; // number of users 
+	private Movie [] movies;
 	
 	public PersonalizedRecomender( Movie[] movies, Rating [] ratings ) {
-		this.similarities= similaritiesCalculator(ratings);
+		this.movies=movies;
+		this.numUsers = countUsers(ratings);
 		this.ratings = ratingByUser(ratings);
-		this.mostSimilarUser=mostSimilarUser(this.similarities);
+		this.similarities = similaritiesCalculator(ratings);
+		this.mostSimilarUser = mostSimilarUser(this.similarities);
 		
 	}
 	/**
@@ -39,9 +42,29 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @param ratings
 	 * @return all ratings made by userID for movies rated all the ratings of userid 1 is going to be in the array [1][...] 
 	 */
-	private static Rating [][] ratingByUser(Rating [] ratings){
+	private Rating [][] ratingByUser(Rating [] ratings){
 		// remove here to 
-		Rating [] [] individualRatings= new Rating [2][3];
+		int numRatingsByUser=0;
+		
+		for (int i=0; i < ratings.length; i++) {
+			
+			if(i <= ratings[i].getUserId()) {
+				numRatingsByUser++;
+			}
+		}
+		
+		Rating [] [] individualRatings= new Rating [numUsers][numRatingsByUser];
+		
+		for(int i=0; i<individualRatings.length;i++) {
+			
+			for (int j=0; j<individualRatings[i].length; j++) {
+				if(i == ratings[j].getUserId()) {
+				individualRatings[i][j] = ratings[i];
+				}
+			}
+			
+		}
+		
 		return individualRatings;
 		// here this was created to remove compiler errors
 	}
@@ -64,6 +87,18 @@ public class PersonalizedRecomender implements IMovieRecommender {
 			tempUserId=ratings[i].getUserId();
 		}
 				return counter;
+				/**
+				 * 		int numUsers = 0;
+					for (int i = 0; i<ratings.length; i++) {
+						if(numUsers < ratings[i].getUserId() ) {
+							numUsers++;
+						}
+					}
+					return numUsers;
+
+				 * 
+				 * 
+				 */
 	}
 	
 	/**
@@ -107,23 +142,5 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	// here this was created to remove compiler errors
 		
 	}
-	/**
-	 * 		int numUsers = 0;
-		for (int i = 0; i<ratings.length; i++) {
-			if(numUsers < ratings[i].getUserId() ) {
-				numUsers++;
-			}
-		}
-		return numUsers;
-
-	 * 
-	 * 
-	 */
-	
-	
-	
-	
-	
-	
 	
 }
