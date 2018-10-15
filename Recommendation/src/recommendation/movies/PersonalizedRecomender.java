@@ -106,7 +106,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @param int userId, int n
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one
 	 */
-	public Movie [] recommended (int userId, int n) {
+	public Movie [] recommend (int userId, int n) {
 		// remove here to 
 			Movie test= new Movie("place holder so a");
 			Movie test2= new Movie(" movie array can be made");
@@ -121,7 +121,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one of specific genre
 	 */
 	
-	public Movie [] recommended (int userId,int n, String genre) {
+	public Movie [] recommend (int userId,int n, String genre) {
 		// remove here to 
 		Movie test= new Movie("place holder so a");
 		Movie test2= new Movie(" movie array can be made");
