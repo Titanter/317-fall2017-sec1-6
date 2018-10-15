@@ -1,8 +1,9 @@
 package recommendation.movies;
 import recommendation.movies.Movie;
 import recommendation.movies.Rating;
+import recommendation.interfaces.*;
 
-public class PopularRecommender{
+public class PopularRecommender implements IMovieRecommender {
  
  private Movie [] movies ;
  private Rating [] ratings ;
@@ -60,6 +61,7 @@ public class PopularRecommender{
   * @param n amount of movies user wants recommended
   * @return a Movie[] An array of Movies that the user hasn't rated yet
   */
+ @Override
  public Movie[] recommend(int userid, int n) {
 
   
@@ -169,8 +171,8 @@ public class PopularRecommender{
   * @param genre A movie's genre
   * @returnAn Movie [] array of Movies that matches the user's given genre
   */
- 
-public Movie[] recommend(int userid, String genre) {
+@Override
+public Movie[] recommend(int userid, int n, String genre) {
   
   int genreCount = 0;
   
