@@ -42,28 +42,31 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @param ratings
 	 * @return all ratings made by userID for movies rated all the ratings of userid 1 is going to be in the array [1][...] 
 	 */
-	private Rating [][] ratingByUser(Rating [] ratings){
-		int numRatingsByUser=0;
-		
+	public static Rating [][] ratingByUser(Rating [] ratings){
+		int numRatingsByUser = 0;
+		int tempUserId = ratings[0].getUserId();
+		Rating [] [] individualRatings = new Rating [countUsers(ratings)][];
 		for (int i=0; i < ratings.length; i++) {
-			
-			if(i <= ratings[i].getUserId()) {
+			if(tempUserId == ratings[i].getUserId()) {
 				numRatingsByUser++;
+				System.out.println("id "+tempUserId);
+				System.out.println("ratings "+numRatingsByUser);
+			}
+			else {
+				tempUserId=ratings[i].getUserId();
+				System.out.println(tempUserId);
+				individualRatings[i] = new Rating [numRatingsByUser];	
+				System.out.println("array length: " +individualRatings[i].length);
 			}
 		}
 		
-		Rating [] [] individualRatings= new Rating [this.numUsers][numRatingsByUser];
-		
 		for(int i=0; i<individualRatings.length;i++) {
-			
 			for (int j=0; j<individualRatings[i].length; j++) {
 				if(i == ratings[j].getUserId()) {
 				individualRatings[i][j] = ratings[i];
 				}
-			}
-			
+			}	
 		}
-		
 		return individualRatings;
 	}
 	
@@ -76,7 +79,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	public static int countUsers(Rating[] ratings) {
 		//At the moment i am assuming all the ratings for each user are grouped together  
 		int tempUserId=ratings[0].getUserId();
-		int counter=0;
+		int counter=1;
 		
 		for (int i=1; i<ratings.length;i++) {
 			if (tempUserId != ratings[i].getUserId()) {
