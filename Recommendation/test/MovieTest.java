@@ -16,12 +16,19 @@ public class MovieTest {
 		String Movie1 = ("11,American President%2C The (1995),Comedy|Drama|Romance");
 		String Movie2 = ("1,Toy Story (1995),Adventure|Animation|Children|Comedy|Fantasy");
 		String Movie3 = ("1,Toy Story ,Adventure|Animation|Children|Comedy|Fantasy");
+		String Movie4 = ("29,City of Lost Children%2C The (Cité des enfants perdus%2C La) (1995),Adventure|Drama|Fantasy|Mystery|Sci-Fi");
 		 
 		
 		Movie test1 = new Movie (Movie1);
 		Movie test2 = new Movie (Movie2);
 		Movie test3 = new Movie (Movie3);
-
+		Movie test4 = new Movie (Movie4);
+		
+		//System.out.println(test4.getName());
+		//System.out.println(test4.getYear());
+		
+		
+		
 		if (test2.getName().equals("Toy Story")) {
 			System.out.println("Name: Pass");
 		}		
@@ -57,7 +64,7 @@ public class MovieTest {
 		
 		String genresArray= "Adventure|Animation|Children|Comedy|Fantasy";
 		String [] genres = genresArray.split("[|]");
-		System.out.println(genres[0]);
+		//System.out.println(genres[0]);
 		
 		for (int i =0; i<genres.length;i++) {
 			if(test2.getGenre()[i].equals( genres[i])) {
@@ -86,6 +93,7 @@ public class MovieTest {
 		System.out.println("This next line is supposed to crash the constructor");
 		String constructorCrash = ("42 The Best Movie Ever (2018),Comedy|Action|Adventure");
 		Movie testFail = new Movie (constructorCrash);
+		
 	}
 	
 	

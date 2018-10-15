@@ -25,30 +25,31 @@ public class Movie implements Item {
 	private String [] genre;
 	
 	/**
-	 * 
+	 * indexOf('[0-9])')
+	 * change movie year
 	 * @param movieInfo
 	 */
 	public Movie (String movieInfo ){
 		
 		String [] info = movieInfo.split(",");
-		if(info.length!=3) {
+		if(info.length != 3) {
 			throw new IllegalArgumentException("Not a valid movie format.");
 		}
 		 
 		this.id = Integer.parseInt(info[0]);
-		info[1]=info[1].replace("%2C", ",");
+		info[1] = info[1].replace("%2C", ",");
 		if(info[1].contains("(")) {
-			this.name = info[1].substring(0, info[1].indexOf("(")-1);
-			int yearOfMovieStart = info[1].indexOf("(");
-			int yearOfMovieEnd = info[1].indexOf(")");
+			int yearOfMovieEnd = info[1].lastIndexOf(")");
+			int yearOfMovieStart = (yearOfMovieEnd-5);
+			this.name = info[1].substring(0, yearOfMovieStart-1);
 			String yearOfMovie = info[1].substring((yearOfMovieStart + 1), yearOfMovieEnd);
-			this.year=Integer.parseInt(yearOfMovie);
+			this.year = Integer.parseInt(yearOfMovie.replaceAll("[^0-9]",""));
 		}
 		else {
 			this.name = info[1];
 			this.year = -1;
 		}
-		this.genre= info[2].split("[|]");
+		this.genre = info[2].split("[|]");
 		
 	}
 	/**
@@ -82,7 +83,7 @@ public class Movie implements Item {
 	public String [] getGenre() {
 		String [] copyGenre = new String [this.genre.length];
 		for (int i=0; i< this.genre.length;i++) {
-			copyGenre[i]=this.genre[i];			
+			copyGenre[i] = this.genre[i];			
 		}
 		
 		return copyGenre;
@@ -94,7 +95,7 @@ public class Movie implements Item {
 	 * @return boolean if genre is in array
 	 */
 	public boolean hasGenres(String newGenre) {
-		for (int i=0 ; i < this.genre.length; i++) {
+		for (int i = 0 ; i < this.genre.length; i++) {
 		if (this.genre[i].equals(newGenre) ) {
 			return true;
 		}
