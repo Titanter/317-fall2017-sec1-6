@@ -3,6 +3,7 @@ import recommendation.movies.*;
 public class RatingTest{
   public static void main(String[] args){
     Rating test = new Rating("5,7492,9.5");
+    /*
     System.out.println("the userId is: " + test.getUserId());
     if (test.getUserId() == 5){
       System.out.println("Test Passed");
@@ -25,7 +26,7 @@ public class RatingTest{
      System.out.println("Test Failed"); 
     }
     
-    /*Rating testOne = new Rating("6,7493,99.5");
+    Rating testOne = new Rating("6,7493,99.5");
     System.out.println("the userId is: " + testOne.getUserId());
     System.out.println("the movieId is: " + testOne.getMovieId());
     System.out.println("the movies rating is: " + testOne.getRating());
@@ -45,7 +46,7 @@ public class RatingTest{
     //System.out.println(PersonalizedRecomender.countUsers(testCouting));
     
     Rating [] [] TestDoub=(PersonalizedRecomender.ratingByUser(testCouting));
-    System.out.println(TestDoub.length);
+   // System.out.println("double array length "+TestDoub[1].length);
     
     
   }
