@@ -30,11 +30,44 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return similarity rating to each other userID
 	 */
 	private static double[][] similaritiesCalculator(Rating[] ratings) {
-		//remove here to 
-		double[][] similaritiesFound= new double [2][3];
 		
+		double[][] similaritiesFound = new double [ratings.length][ratings.length];
+		
+		for(int i = 0; i < similaritiesFound.length; i++) {
+			for(int j = 0; j < similaritiesFound.length; j++) {
+				if (!(i+1 == j+1)) {
+					int user1 = ratings[i].getUserId();
+					if (user1 != i+1) {
+						similaritiesFound[i][j] = 0;
+					}else {
+						double similScore = 0;
+						for (int k = 0; k < ratings.length; k++) {
+							int userCheck1 = ratings[k].getUserId();
+							if (user1 == userCheck1) {
+								for (int l = 0; l < ratings.length; l++) {
+									int user2 = ratings[j].getUserId();
+									int userCheck2 = ratings[l].getUserId();
+									if (user2 == userCheck2) {
+										int userMovie1 = ratings[k].getMovieId();
+										int userMovie2 = ratings[l].getMovieId();
+										if (userMovie1 == userMovie2) {
+											double userRating1 = ratings[k].getRating();
+											double userRating2 = ratings[l].getRating();
+											double result = userRating1*userRating2;
+											similScore += result;
+										}
+									}
+								}
+							}
+						}
+						similaritiesFound[i][j] = similScore;
+					}
+				}else {
+					similaritiesFound[i][j] = 0;
+				}
+			}
+		}
 		return similaritiesFound;
-		// here this was created to remove compiler errors
 	}
 
 	/**
