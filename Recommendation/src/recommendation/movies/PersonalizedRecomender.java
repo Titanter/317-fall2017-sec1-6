@@ -94,12 +94,16 @@ public class PersonalizedRecomender implements IMovieRecommender {
 			}
 		} **/
 		int k=0;
-			for(int i=0; i<ratings.length; i++) {
-				
+			for(int i=0; i<ratings.length-1; i++) {
+
 				for(int j=0; j<individualRatings[i].length;j++) {
-					//System.out.println(ratings[k].getUserId());
 				individualRatings[ratings[k].getUserId()][j]=ratings[k];
-				k++;
+				System.out.println("This is i "+i);
+				System.out.println("This is j "+j);
+				System.out.println("This is k "+k);
+				System.out.println("This should be 6565 "+ratings[k].getMovieId());
+				//System.out.println(individualRatings[ratings[k].getUserId()][j].getRating());
+				k++;				
 			//individualRatings[ratings.getUserid][numRatingByUser]=ratings[i];		
 			}
 			
