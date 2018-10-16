@@ -34,17 +34,17 @@ public class PersonalizedRecomender implements IMovieRecommender {
 		double[][] similaritiesFound = new double [ratings.length][ratings.length];
 		
 		for(int i = 0; i < similaritiesFound.length; i++) {
-			for(int j = 0; j < similaritiesFound.length; j++) {
+			for(int j = 0; j < similaritiesFound[i].length; j++) {
 				if (!(i+1 == j+1)) {
 					int user1 = ratings[i].getUserId();
 					if (user1 != i+1) {
 						similaritiesFound[i][j] = 0;
 					}else {
 						double similScore = 0;
-						for (int k = 0; k < ratings.length; k++) {
+						for (int k = 0; k < similaritiesFound.length; k++) {
 							int userCheck1 = ratings[k].getUserId();
 							if (user1 == userCheck1) {
-								for (int l = 0; l < ratings.length; l++) {
+								for (int l = 0; l < similaritiesFound.length; l++) {
 									int user2 = ratings[j].getUserId();
 									int userCheck2 = ratings[l].getUserId();
 									if (user2 == userCheck2) {
@@ -76,21 +76,56 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return all ratings made by userID for movies rated all the ratings of userid 1 is going to be in the array [1][...] 
 	 */
 	public static Rating [][] ratingByUser(Rating [] ratings){
-		int numRatingsByUser = 0;
+		int []numRatingsByUser = new int[countUsers(ratings)];
+		//Rating temp;
+		int counter=0;
 		int tempUserId = ratings[0].getUserId();
 		Rating [] [] individualRatings = new Rating [countUsers(ratings)][];
-		for (int i=0; i < ratings.length; i++) {
+		
+		for (int i=0;i<ratings.length;i++) {
+				if(ratings[i].getUserId() == tempUserId) {
+					counter++;
+					numRatingsByUser[i]= counter;	
+					System.out.println("ratings found" +numRatingsByUser[i]);
+					System.out.println("count in =="+counter );
+					//System.out.println("Id in first if "+ratings[i].getUserId() );
+				}
+				if(ratings[i].getUserId() != tempUserId) {
+					counter=1;
+					//must add a way to put array of size 1
+					//System.out.println("Position in second if "+i );
+					//System.out.println("Id in second if "+ratings[i].getUserId() );
+					System.out.println("count in != "+counter );
+					tempUserId=ratings[i].getUserId();
+					
+				}
+			}
+		
+		for (int i=0; i<individualRatings.length;i++) {
+			//System.out.println("b4 "+numRatingsByUser[i]);
+			//System.out.println("user ratings : "+numRatingsByUser.length);
+			individualRatings[i]= new Rating[numRatingsByUser[i]];
+			//System.out.println("after "+numRatingsByUser[i]);
+		}
+				
+		
+		/*for (int i=0; i < 6; i++) {
 			if(tempUserId == ratings[i].getUserId()) {
+				
 				numRatingsByUser++;
 				System.out.println("id "+tempUserId);
-				System.out.println("ratings "+numRatingsByUser);
+				System.out.println("Array position " + i);
+				System.out.println("total ratings "+numRatingsByUser);
 			}
-			else {
+			else if (tempUserId != ratings[i].getUserId()) {
+								
 				tempUserId=ratings[i].getUserId();
-				System.out.println(tempUserId);
 				individualRatings[i] = new Rating [numRatingsByUser];	
-				System.out.println("array length: " +individualRatings[i].length);
+				numRatingsByUser=0;
+				System.out.println("Final length: " +individualRatings[i].length);
+				System.out.println("New id " + tempUserId);
 			}
+			
 		}
 		
 		for(int i=0; i<individualRatings.length;i++) {
@@ -99,7 +134,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 				individualRatings[i][j] = ratings[i];
 				}
 			}	
-		}
+		}*/
 		return individualRatings;
 	}
 	
@@ -129,22 +164,52 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return most similar other userID for each userID
 	 */
 	private static int [] mostSimilarUser (double [][] similarUsers){
-		// remove here to 
-		int [] similar= {1,2};
 		
+		int [] similar= new int [similarUsers.length];
+		
+		for (int i = 0; i < similarUsers.length; i++) {
+			double highest = 0;
+			int highestIndex = 0;
+			for (int j = 0; j < similarUsers[i].length; j++) {
+				double similScore = similarUsers[i][j];
+				if (similScore > highest) {
+					highest = similScore;
+					highestIndex = j+1;
+				}
+			}
+			if(highest == 0) {
+				similar[i] = -1;
+			}else {
+				similar[i] = highestIndex;
+			}
+		}
 		return similar; 
-		// here this was created to remove compiler errors
 	}
+	
 	/**
 	 * @param int userId, int n
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one
 	 */
 	public Movie [] recommend (int userId, int n) {
-		// remove here to 
-			Movie test= new Movie("place holder so a");
-			Movie test2= new Movie(" movie array can be made");
-		Movie [] recomended= {test,test2};
-		return recomended;
+		
+		int mostSimilar = this.mostSimilarUser[userId];
+		Rating [] user1Movies = this.ratings[userId];
+		Rating [] user2Movies = this.ratings[mostSimilar];
+		
+		
+		/*Anything under here is just there to make sure the method works.
+		 * The idea here is that we want to go through the Rating[] of both 
+		 * users and find the top rated movies that user2 rated AND that 
+		 * user1 has NOT RATED. I don't know how the Rating[][] looks like 
+		 * or how it works, so I'm not sure how to approach this yet, but 
+		 * I know that its really similar to how the recommend method works
+		 * in the PopularRecommender class, so you can base yourself off how 
+		 * that one works for this.
+		 */
+		
+		Movie [] recommended = new Movie[n];
+		
+		return recommended;
 		// here this was created to remove compiler errors
 	}
 	
@@ -155,7 +220,12 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 */
 	
 	public Movie [] recommend (int userId,int n, String genre) {
-		// remove here to 
+		
+		/*
+		 * Same thing here, but with the second recommend method from 
+		 * Popular Recommender.
+		 */
+		
 		Movie test= new Movie("place holder so a");
 		Movie test2= new Movie(" movie array can be made");
 	Movie [] recomended= {test,test2};
