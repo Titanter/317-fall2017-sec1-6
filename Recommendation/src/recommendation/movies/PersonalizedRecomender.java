@@ -34,17 +34,17 @@ public class PersonalizedRecomender implements IMovieRecommender {
 		double[][] similaritiesFound = new double [ratings.length][ratings.length];
 		
 		for(int i = 0; i < similaritiesFound.length; i++) {
-			for(int j = 0; j < similaritiesFound.length; j++) {
+			for(int j = 0; j < similaritiesFound[i].length; j++) {
 				if (!(i+1 == j+1)) {
 					int user1 = ratings[i].getUserId();
 					if (user1 != i+1) {
 						similaritiesFound[i][j] = 0;
 					}else {
 						double similScore = 0;
-						for (int k = 0; k < ratings.length; k++) {
+						for (int k = 0; k < similaritiesFound.length; k++) {
 							int userCheck1 = ratings[k].getUserId();
 							if (user1 == userCheck1) {
-								for (int l = 0; l < ratings.length; l++) {
+								for (int l = 0; l < similaritiesFound.length; l++) {
 									int user2 = ratings[j].getUserId();
 									int userCheck2 = ratings[l].getUserId();
 									if (user2 == userCheck2) {
@@ -129,12 +129,28 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return most similar other userID for each userID
 	 */
 	private static int [] mostSimilarUser (double [][] similarUsers){
-		// remove here to 
-		int [] similar= {1,2};
 		
+		int [] similar= new int [similarUsers.length];
+		
+		for (int i = 0; i < similarUsers.length; i++) {
+			double highest = 0;
+			int highestIndex = 0;
+			for (int j = 0; j < similarUsers[i].length; j++) {
+				double similScore = similarUsers[i][j];
+				if (similScore > highest) {
+					highest = similScore;
+					highestIndex = j+1;
+				}
+			}
+			if(highest == 0) {
+				similar[i] = -1;
+			}else {
+				similar[i] = highestIndex;
+			}
+		}
 		return similar; 
-		// here this was created to remove compiler errors
 	}
+	
 	/**
 	 * @param int userId, int n
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one
