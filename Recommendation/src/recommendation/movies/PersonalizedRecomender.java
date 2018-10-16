@@ -76,21 +76,56 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return all ratings made by userID for movies rated all the ratings of userid 1 is going to be in the array [1][...] 
 	 */
 	public static Rating [][] ratingByUser(Rating [] ratings){
-		int numRatingsByUser = 0;
+		int []numRatingsByUser = new int[countUsers(ratings)];
+		//Rating temp;
+		int counter=0;
 		int tempUserId = ratings[0].getUserId();
 		Rating [] [] individualRatings = new Rating [countUsers(ratings)][];
-		for (int i=0; i < ratings.length; i++) {
+		
+		for (int i=0;i<ratings.length;i++) {
+				if(ratings[i].getUserId() == tempUserId) {
+					counter++;
+					numRatingsByUser[i]= counter;	
+					System.out.println("ratings found" +numRatingsByUser[i]);
+					System.out.println("count in =="+counter );
+					//System.out.println("Id in first if "+ratings[i].getUserId() );
+				}
+				if(ratings[i].getUserId() != tempUserId) {
+					counter=1;
+					//must add a way to put array of size 1
+					//System.out.println("Position in second if "+i );
+					//System.out.println("Id in second if "+ratings[i].getUserId() );
+					System.out.println("count in != "+counter );
+					tempUserId=ratings[i].getUserId();
+					
+				}
+			}
+		
+		for (int i=0; i<individualRatings.length;i++) {
+			//System.out.println("b4 "+numRatingsByUser[i]);
+			//System.out.println("user ratings : "+numRatingsByUser.length);
+			individualRatings[i]= new Rating[numRatingsByUser[i]];
+			//System.out.println("after "+numRatingsByUser[i]);
+		}
+				
+		
+		/*for (int i=0; i < 6; i++) {
 			if(tempUserId == ratings[i].getUserId()) {
+				
 				numRatingsByUser++;
 				System.out.println("id "+tempUserId);
-				System.out.println("ratings "+numRatingsByUser);
+				System.out.println("Array position " + i);
+				System.out.println("total ratings "+numRatingsByUser);
 			}
-			else {
+			else if (tempUserId != ratings[i].getUserId()) {
+								
 				tempUserId=ratings[i].getUserId();
-				System.out.println(tempUserId);
 				individualRatings[i] = new Rating [numRatingsByUser];	
-				System.out.println("array length: " +individualRatings[i].length);
+				numRatingsByUser=0;
+				System.out.println("Final length: " +individualRatings[i].length);
+				System.out.println("New id " + tempUserId);
 			}
+			
 		}
 		
 		for(int i=0; i<individualRatings.length;i++) {
@@ -99,7 +134,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 				individualRatings[i][j] = ratings[i];
 				}
 			}	
-		}
+		}*/
 		return individualRatings;
 	}
 	
