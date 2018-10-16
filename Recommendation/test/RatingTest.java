@@ -51,7 +51,10 @@ public class RatingTest{
     Rating [] [] TestDoub=(PersonalizedRecomender.ratingByUser(testCouting));
     
    // System.out.println("double array length "+TestDoub[7].length);
-    
-    
+    for(int i=0; i<TestDoub.length; i++) {
+    	for (int j=0; j<TestDoub[i].length; i++) {
+    	System.out.println(TestDoub[i][j].getRating());
+    	}
+    }
   }
 }

@@ -5,7 +5,7 @@ package recommendation.movies;
 import recommendation.interfaces.*;
 import recommendation.fileio.*;
 /**
- * @author Alex
+ * @author Alex, Philip, Prince, Tian-su
  *
  */
 public class PersonalizedRecomender implements IMovieRecommender {
@@ -83,6 +83,8 @@ public class PersonalizedRecomender implements IMovieRecommender {
 		for (int i=0; i<individualRatings.length;i++) {
 		individualRatings[i]= new Rating[numRatingsByUser[i]];
 		}
+		
+		/**
 		int k=0;
 		for (int i=0; i<individualRatings.length;i++) {
 			for (int j=0; j<individualRatings[i].length; j++) {
@@ -90,9 +92,31 @@ public class PersonalizedRecomender implements IMovieRecommender {
 				individualRatings[i][j]= ratings[k];
 				k++;
 			}
-		}
+		} **/
+		int k=0;
+		for(int i=0; i<ratings.length; i++) {
+			for(int j=0; j<numRatingsByUser[i];j++) {
+				
+				individualRatings[ratings[i].getUserId()][k]=ratings[i];
+				k++;
+			//individualRatings[ratings.getUserid][numRatingByUser]=ratings[i];		
+			}
+			k=0;
+		} 
+		/**for(int i=0; i<numRatingsByUser.length; i++) {
+			for(int j=0; j<ratings.length;j++) {
+			individualRatings[ratings[j].getUserId()][i]=ratings[j];
+			//individualRatings[ratings.getUserid][numRatingByUser]=ratings[i];		
+			}
+		}**/
+		
+		
+		
 		return individualRatings;
 	}
+	
+
+	
 	
 	public static int[] countRatingsByUsers(Rating [] ratings) {
 		
