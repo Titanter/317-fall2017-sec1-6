@@ -191,11 +191,25 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one
 	 */
 	public Movie [] recommend (int userId, int n) {
-		// remove here to 
-			Movie test= new Movie("place holder so a");
-			Movie test2= new Movie(" movie array can be made");
-		Movie [] recomended= {test,test2};
-		return recomended;
+		
+		int mostSimilar = this.mostSimilarUser[userId];
+		Rating [] user1Movies = this.ratings[userId];
+		Rating [] user2Movies = this.ratings[mostSimilar];
+		
+		
+		/*Anything under here is just there to make sure the method works.
+		 * The idea here is that we want to go through the Rating[] of both 
+		 * users and find the top rated movies that user2 rated AND that 
+		 * user1 has NOT RATED. I don't know how the Rating[][] looks like 
+		 * or how it works, so I'm not sure how to approach this yet, but 
+		 * I know that its really similar to how the recommend method works
+		 * in the PopularRecommender class, so you can base yourself off how 
+		 * that one works for this.
+		 */
+		
+		Movie [] recommended = new Movie[n];
+		
+		return recommended;
 		// here this was created to remove compiler errors
 	}
 	
@@ -206,7 +220,12 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 */
 	
 	public Movie [] recommend (int userId,int n, String genre) {
-		// remove here to 
+		
+		/*
+		 * Same thing here, but with the second recommend method from 
+		 * Popular Recommender.
+		 */
+		
 		Movie test= new Movie("place holder so a");
 		Movie test2= new Movie(" movie array can be made");
 	Movie [] recomended= {test,test2};
