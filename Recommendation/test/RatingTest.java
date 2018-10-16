@@ -2,7 +2,7 @@ import recommendation.movies.Rating;
 import recommendation.movies.*;
 public class RatingTest{
   public static void main(String[] args){
-    Rating test = new Rating("5,7492,9.5");
+    
     /*
     System.out.println("the userId is: " + test.getUserId());
     if (test.getUserId() == 5){
@@ -33,20 +33,24 @@ public class RatingTest{
     */
     
     //Delete all under this
+	Rating test = new Rating("5,7492,9.5");
+	
     Rating test2=new Rating("7,123,1.7");
     Rating test3=new Rating("7,125,9.9");
     Rating test4=new Rating("7,13,6");
     Rating test5=new Rating("7,123,1.7");
     
     Rating test6=new Rating("49,125,9.9");
-    Rating test8=new Rating("46,125,9.9");
-    Rating test7=new Rating("66,13,6");
+    Rating test7=new Rating("46,125,9.9");
     
-    Rating [] testCouting = {test,test2,test3,test4,test5,test6,test8,test7};
-    //System.out.println(PersonalizedRecomender.countUsers(testCouting));
+    Rating test8=new Rating("66,13,6");
     
+    Rating [] testCouting = {test,test2,test3,test4,test5,test6,test7,test8};
+  //System.out.println(PersonalizedRecomender.countUsers(testCouting));
+    System.out.println(PersonalizedRecomender.countRatingsByUsers(testCouting)[7]);
     Rating [] [] TestDoub=(PersonalizedRecomender.ratingByUser(testCouting));
-   // System.out.println("double array length "+TestDoub[1].length);
+    
+   // System.out.println("double array length "+TestDoub[7].length);
     
     
   }
