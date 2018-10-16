@@ -10,8 +10,8 @@ import recommendation.movies.*;
  */
 public interface IMovieRecommender {
 	
-	Movie [] recommended(int userId, int n);
-	Movie [] recommended(int userId,int n, String genre);
+	Movie [] recommend(int userId, int n);
+	Movie [] recommend(int userId,int n, String genre);
 	
 	
 	

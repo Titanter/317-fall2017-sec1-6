@@ -11,6 +11,7 @@
     <persistedState key="workingSets" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;workingSets/>"/>
     <persistedState key="aggregateWorkingSetId" value="Aggregate for window 1536678568634"/>
     <tags>topLevel</tags>
+    <tags>shellMaximized</tags>
     <children xsi:type="basic:PartSashContainer" xmi:id="_qyVCA7XUEeiaxKyZSxDZgw" selectedElement="_qyVCBLXUEeiaxKyZSxDZgw" horizontal="true">
       <children xsi:type="advanced:PerspectiveStack" xmi:id="_qyVCBLXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.ide.perspectivestack" containerData="7500" selectedElement="_q8cnULXUEeiaxKyZSxDZgw">
         <children xsi:type="advanced:Perspective" xmi:id="_q8cnULXUEeiaxKyZSxDZgw" elementId="org.eclipse.jst.j2ee.J2EEPerspective" selectedElement="_q8cnUbXUEeiaxKyZSxDZgw" label="Java EE" iconURI="platform:/plugin/org.eclipse.jst.j2ee.ui/icons/full/cview16/j2ee_perspective.gif">
@@ -92,8 +93,8 @@
                 <tags>categoryTag:Java Browsing</tags>
               </children>
             </children>
-            <children xsi:type="basic:PartSashContainer" xmi:id="_q8cnV7XUEeiaxKyZSxDZgw" containerData="7500">
-              <children xsi:type="basic:PartSashContainer" xmi:id="_q8cnWLXUEeiaxKyZSxDZgw" containerData="7000" horizontal="true">
+            <children xsi:type="basic:PartSashContainer" xmi:id="_q8cnV7XUEeiaxKyZSxDZgw" containerData="7500" selectedElement="_q8cnWLXUEeiaxKyZSxDZgw">
+              <children xsi:type="basic:PartSashContainer" xmi:id="_q8cnWLXUEeiaxKyZSxDZgw" containerData="7000" selectedElement="_q8cnWbXUEeiaxKyZSxDZgw" horizontal="true">
                 <children xsi:type="advanced:Placeholder" xmi:id="_q8cnWbXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.editorss" containerData="7000" ref="_q8EM0LXUEeiaxKyZSxDZgw"/>
                 <children xsi:type="basic:PartStack" xmi:id="_q8cnWrXUEeiaxKyZSxDZgw" elementId="topRight" containerData="3000" selectedElement="_q8cnW7XUEeiaxKyZSxDZgw">
                   <children xsi:type="advanced:Placeholder" xmi:id="_q8cnW7XUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.views.ContentOutline" ref="_q8WgvLXUEeiaxKyZSxDZgw" closeable="true">
@@ -180,6 +181,7 @@
     <sharedElements xsi:type="basic:Part" xmi:id="_qyVCAbXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.internal.introview" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Welcome" iconURI="platform:/plugin/org.eclipse.ui/icons/full/eview16/defaultview_misc.png" tooltip="" closeable="true">
       <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.ViewIntroAdapterPart"/>
       <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui"/>
+      <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view>&#xD;&#xA;&lt;presentation currentPage=&quot;qroot&quot; restore=&quot;true&quot;/>&#xD;&#xA;&lt;standbyPart/>&#xD;&#xA;&lt;/view>"/>
       <tags>View</tags>
       <tags>categoryTag:General</tags>
       <menus xmi:id="_rRaxwLXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.internal.introview">
@@ -194,7 +196,7 @@
       <tags>View</tags>
       <tags>categoryTag:Help</tags>
     </sharedElements>
-    <sharedElements xsi:type="advanced:Area" xmi:id="_q8EM0LXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.editorss">
+    <sharedElements xsi:type="advanced:Area" xmi:id="_q8EM0LXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.editorss" selectedElement="_q8EM0bXUEeiaxKyZSxDZgw">
       <children xsi:type="basic:PartStack" xmi:id="_q8EM0bXUEeiaxKyZSxDZgw" elementId="org.eclipse.e4.primaryDataStack">
         <tags>org.eclipse.e4.primaryDataStack</tags>
         <tags>EditorStack</tags>
@@ -203,7 +205,7 @@
     <sharedElements xsi:type="basic:Part" xmi:id="_q8QaELXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.navigator.ProjectExplorer" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Project Explorer" iconURI="platform:/plugin/org.eclipse.ui.navigator.resources/icons/full/eview16/resource_persp.png" tooltip="" closeable="true">
       <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.navigator.resources.ProjectExplorer"/>
       <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.navigator.resources"/>
-      <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view CommonNavigator.LINKING_ENABLED=&quot;0&quot; org.eclipse.ui.navigator.resources.workingSets.showTopLevelWorkingSets=&quot;0&quot;>&#xD;&#xA;&lt;lastRecentlyUsedFilters/>&#xD;&#xA;&lt;/view>"/>
+      <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view CommonNavigator.LINKING_ENABLED=&quot;0&quot; currentWorkingSetName=&quot;Aggregate for window 1536678568634&quot; org.eclipse.ui.navigator.resources.workingSets.showTopLevelWorkingSets=&quot;0&quot;>&#xD;&#xA;&lt;lastRecentlyUsedFilters/>&#xD;&#xA;&lt;/view>"/>
       <tags>View</tags>
       <tags>categoryTag:General</tags>
       <tags>active</tags>
@@ -329,7 +331,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_q0PGgLXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_q0VNILXUEeiaxKyZSxDZgw" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" enabled="false" command="_qE2S8bXUEeiaxKyZSxDZgw"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_MHwQB720EeiujPm-iDxE7g" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_qE2S8bXUEeiaxKyZSxDZgw"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_q0PGgbXUEeiaxKyZSxDZgw" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -363,7 +365,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_q0PGiLXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_q0VNLbXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.window.pinEditor" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" type="Check" command="_qE2SkrXUEeiaxKyZSxDZgw"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_MH2Wq720EeiujPm-iDxE7g" elementId="org.eclipse.ui.window.pinEditor" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.png" tooltip="Pin Editor" type="Check" command="_qE2SkrXUEeiaxKyZSxDZgw"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_q0PGibXUEeiaxKyZSxDZgw" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -403,7 +405,20 @@
         <tags>Draggable</tags>
       </children>
     </trimBars>
-    <trimBars xmi:id="_q6WVkLXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.trim.vertical2" side="Right"/>
+    <trimBars xmi:id="_q6WVkLXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.trim.vertical2" toBeRendered="false" side="Right">
+      <children xsi:type="menu:ToolControl" xmi:id="_77iqoL20EeiujPm-iDxE7g" elementId="topRight(IDEWindow).(org.eclipse.jst.j2ee.J2EEPerspective)" toBeRendered="false" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
+        <tags>TrimStack</tags>
+        <tags>Draggable</tags>
+      </children>
+      <children xsi:type="menu:ToolControl" xmi:id="_77u34L20EeiujPm-iDxE7g" elementId="bottomRight(IDEWindow).(org.eclipse.jst.j2ee.J2EEPerspective)" toBeRendered="false" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
+        <tags>TrimStack</tags>
+        <tags>Draggable</tags>
+      </children>
+      <children xsi:type="menu:ToolControl" xmi:id="_778TQL20EeiujPm-iDxE7g" elementId="org.eclipse.ui.editorss(IDEWindow).(org.eclipse.jst.j2ee.J2EEPerspective)" toBeRendered="false" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
+        <tags>TrimStack</tags>
+        <tags>Draggable</tags>
+      </children>
+    </trimBars>
   </children>
   <bindingTables xmi:id="_qELik7XUEeiaxKyZSxDZgw" contributorURI="platform:/plugin/org.eclipse.platform" bindingContext="_qELilLXUEeiaxKyZSxDZgw">
     <bindings xmi:id="_qFa4zLXUEeiaxKyZSxDZgw" keySequence="ALT+F11" command="_qEwK67XUEeiaxKyZSxDZgw">
@@ -3001,7 +3016,7 @@
   <addons xmi:id="_qELio7XUEeiaxKyZSxDZgw" elementId="MinMax Addon" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.MinMaxAddon"/>
   <addons xmi:id="_qELipLXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.workbench.addon.0" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
   <addons xmi:id="_qERpMLXUEeiaxKyZSxDZgw" elementId="SplitterAddon" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.splitteraddon.SplitterAddon"/>
-  <addons xmi:id="_IYS0IKimEeS11vbz3f9ezw" elementId="org.eclipse.ui.ide.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
+  <addons xmi:id="_Lm2iYb20EeiujPm-iDxE7g" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
   <addons xmi:id="_dz0JgGOlEeSMMaPQU2nlzw" elementId="org.eclipse.ui.ide.application.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.ui.ide.application/org.eclipse.ui.internal.ide.application.addons.ModelCleanupAddon"/>
   <categories xmi:id="_qEqDsLXUEeiaxKyZSxDZgw" elementId="org.eclipse.ui.category.edit" name="Edit"/>
   <categories xmi:id="_qEqDsbXUEeiaxKyZSxDZgw" elementId="org.eclipse.mylyn.wikitext.ui.editor.category" name="WikiText Markup Editing Commands" description="commands for editing lightweight markup"/>
