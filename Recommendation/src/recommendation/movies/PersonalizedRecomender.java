@@ -77,7 +77,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 */
 	public static Rating [][] ratingByUser(Rating [] ratings){
 		int []numRatingsByUser = new int[countUsers(ratings)];
-		Rating [] [] individualRatings = new Rating [countUsers(ratings)][];
+		Rating [] [] individualRatings = new Rating [countUsers(ratings)+1][];
 		numRatingsByUser=countRatingsByUsers(ratings);
 
 		for (int i=0; i<individualRatings.length;i++) {
@@ -94,14 +94,15 @@ public class PersonalizedRecomender implements IMovieRecommender {
 			}
 		} **/
 		int k=0;
-		for(int i=0; i<ratings.length; i++) {
-			for(int j=0; j<numRatingsByUser[i];j++) {
+			for(int i=0; i<ratings.length; i++) {
 				
-				individualRatings[ratings[i].getUserId()][k]=ratings[i];
+				for(int j=0; j<individualRatings[i].length;j++) {
+					//System.out.println(ratings[k].getUserId());
+				individualRatings[ratings[k].getUserId()][j]=ratings[k];
 				k++;
 			//individualRatings[ratings.getUserid][numRatingByUser]=ratings[i];		
 			}
-			k=0;
+			
 		} 
 		/**for(int i=0; i<numRatingsByUser.length; i++) {
 			for(int j=0; j<ratings.length;j++) {
@@ -110,7 +111,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 			}
 		}**/
 		
-		
+		//ratingsByUsers[ratings[i].getUserId()];
 		
 		return individualRatings;
 	}

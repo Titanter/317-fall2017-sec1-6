@@ -46,15 +46,15 @@ public class RatingTest{
     Rating test8=new Rating("66,13,6");
     
     Rating [] testCouting = {test,test2,test3,test4,test5,test6,test7,test8};
-  //System.out.println(PersonalizedRecomender.countUsers(testCouting));
-    System.out.println(PersonalizedRecomender.countRatingsByUsers(testCouting)[7]);
+  System.out.println(PersonalizedRecomender.countUsers(testCouting));
+   // System.out.println(PersonalizedRecomender.countRatingsByUsers(testCouting)[7]);
     Rating [] [] TestDoub=(PersonalizedRecomender.ratingByUser(testCouting));
     
    // System.out.println("double array length "+TestDoub[7].length);
-    for(int i=0; i<TestDoub.length; i++) {
+  /** for(int i=0; i<TestDoub.length; i++) {
     	for (int j=0; j<TestDoub[i].length; i++) {
-    	System.out.println(TestDoub[i][j].getRating());
-    	}
-    }
+    	System.out.println(TestDoub[i][j].getUserId());
+    	} 
+   }**/
   }
 }
