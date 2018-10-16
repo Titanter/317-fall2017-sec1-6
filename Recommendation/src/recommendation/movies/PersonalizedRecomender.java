@@ -53,8 +53,8 @@ public class PersonalizedRecomender implements IMovieRecommender {
 				if(ratings[i].getUserId() == tempUserId) {
 					counter++;
 					numRatingsByUser[i]= counter;	
-					System.out.println("ratings found" +numRatingsByUser[i]);
-					System.out.println("count in =="+counter );
+					System.out.println("ratings found " +numRatingsByUser[i]);
+					System.out.println("count in == "+counter );
 					//System.out.println("Id in first if "+ratings[i].getUserId() );
 				}
 				if(ratings[i].getUserId() != tempUserId) {
