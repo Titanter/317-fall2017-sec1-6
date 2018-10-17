@@ -39,8 +39,7 @@ public class RecommenderApplication  {
 			// TODO Auto-generated catch block
 			throw new IllegalArgumentException("Invalid ratings path entered.");
 		}
-		//C:\School\Java\Phase2\317-fall2017-sec1-6\Recommendation\datafiles\sorted\movies.csv
-		//C:\School\Java\Phase2\317-fall2017-sec1-6\Recommendation\datafiles\sorted\ratings.csv
+		
 		
 		PersonalizedRecomender recommendations= new PersonalizedRecomender(movies,rating);
 		//System.out.println(PersonalizedRecomender.ratingByUser(rating).length);
