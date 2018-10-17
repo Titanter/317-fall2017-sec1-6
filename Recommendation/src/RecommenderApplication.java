@@ -47,18 +47,18 @@ public class RecommenderApplication
 		}
 		
 		
-		
+		IMovieRecommender recommended = new PopularRecommender(rating,movies);
 		System.out.println("Which type of Recommendation would you like? Popular or Personal.");
 		String recType = reader.next();
 		
-		//if (recType.equalsIgnoreCase("popular")) {
-		//PopularRecommender popRecommendations= new PopularRecommender(rating,movies);
-		//}
+		if (recType.equalsIgnoreCase("popular")) {
 		
-		//if (recType.equalsIgnoreCase("personal")) {
-		PersonalizedRecomender persRecommendations= new PersonalizedRecomender(movies,rating);
-		//} 
-		IMovieRecommender recommended = new PopularRecommender(rating,movies);
+		}
+		
+		if (recType.equalsIgnoreCase("personal")) {
+		recommended= new PersonalizedRecomender(movies,rating);
+		} 
+		
 		
 		int userId = 0;
 		while(true) 
@@ -78,15 +78,19 @@ public class RecommenderApplication
 			
 			if (genreWanted.equals("ALL")) 
 			{
-				System.out.println(recommended.recommend(userId, numMovies));
+				Movie[] m=recommended.recommend(userId, numMovies);
+				for(int i=0; i<m.length;i++) {
+					System.out.println(m[i].getName());
+					}
 			}
 			else
 			{
-				System.out.println(recommended.recommend(userId, numMovies, genreWanted));
+				Movie[] m=recommended.recommend(userId, numMovies);
+				recommended.recommend(userId, numMovies, genreWanted);
+				for(int i=0; i<m.length;i++) {
+					System.out.println(m[i].getName());
+					}
 			}
-			
-		
-			
 		}
 	}
 }

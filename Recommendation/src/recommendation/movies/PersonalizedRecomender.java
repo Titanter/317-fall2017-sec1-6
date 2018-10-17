@@ -196,7 +196,6 @@ public class PersonalizedRecomender implements IMovieRecommender {
 		Rating [] user1Movies = this.ratings[userId];
 		Rating [] user2Movies = this.ratings[mostSimilar];
 		
-		
 		/*Anything under here is just there to make sure the method works.
 		 * The idea here is that we want to go through the Rating[] of both 
 		 * users and find the top rated movies that user2 rated AND that 
@@ -206,6 +205,9 @@ public class PersonalizedRecomender implements IMovieRecommender {
 		 * in the PopularRecommender class, so you can base yourself off how 
 		 * that one works for this.
 		 */
+		
+		
+		
 		
 		Movie [] recommended = new Movie[n];
 		
