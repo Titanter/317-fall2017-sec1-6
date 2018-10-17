@@ -29,7 +29,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @param ratings
 	 * @return similarity rating to each other userID
 	 */
-	private static double[][] similaritiesCalculator(Rating[] ratings) {
+	public static double[][] similaritiesCalculator(Rating[] ratings) {
 		
 		double[][] similaritiesFound = new double [ratings.length][ratings.length];
 		
@@ -85,35 +85,19 @@ public class PersonalizedRecomender implements IMovieRecommender {
 		for (int i=0; i<individualRatings.length;i++) {
 		individualRatings[i]= new Rating[numRatingsByUser[i]];
 		}
-		
-		/**
 		int k=0;
-		for (int i=0; i<individualRatings.length;i++) {
-			for (int j=0; j<individualRatings[i].length; j++) {
-				
-				individualRatings[i][j]= ratings[k];
-				k++;
-			}
-		} **/
-		int k=0;
-			for(int i=0; i<ratings.length; i++) {
-				
+		//System.out.println(ratings.length);
+			for(int i=0; i<countUsers(ratings)+1; i++) {
 				for(int j=0; j<individualRatings[i].length;j++) {
-					//System.out.println(ratings[k].getUserId());
 				individualRatings[ratings[k].getUserId()][j]=ratings[k];
-				k++;
+				k++;				
 			//individualRatings[ratings.getUserid][numRatingByUser]=ratings[i];		
 			}
-			
 		} 
-		/**for(int i=0; i<numRatingsByUser.length; i++) {
-			for(int j=0; j<ratings.length;j++) {
-			individualRatings[ratings[j].getUserId()][i]=ratings[j];
-			//individualRatings[ratings.getUserid][numRatingByUser]=ratings[i];		
-			}
-		}**/
-		
-		//ratingsByUsers[ratings[i].getUserId()];
+			
+			//System.out.println(individualRatings.length);
+			
+			//..\\317-fall2017-sec1-6\\Recommendation\\datafiles\\sorted\\movies.csv
 		
 		return individualRatings;
 	}

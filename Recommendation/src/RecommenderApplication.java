@@ -47,6 +47,7 @@ public class RecommenderApplication
 		}
 		
 		
+
 		IMovieRecommender recommended = new PopularRecommender(rating,movies);
 		System.out.println("Which type of Recommendation would you like? Popular or Personal.");
 		String recType = reader.next();
@@ -60,6 +61,7 @@ public class RecommenderApplication
 		} 
 		
 		
+
 		int userId = 0;
 		while(true) 
 		{
