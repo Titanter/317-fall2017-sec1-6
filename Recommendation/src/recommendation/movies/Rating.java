@@ -17,7 +17,7 @@ public class Rating {
     */
   public Rating(String data){
     String[] fields = data.split(",");
-    if( fields.length < 0 || fields.length > 4){
+    if( fields.length < 0 || fields.length > 4 || fields.length == 1 || fields.length == 2){
       throw new IllegalArgumentException("There are too many commas"); 
     }
     this.userId = Integer.parseInt(fields[0]);

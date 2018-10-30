@@ -9,16 +9,19 @@ import recommendation.fileio.*;
  *
  */
 public class PersonalizedRecomender implements IMovieRecommender {
-
+//PersonalizedRecommender 
 	private double [][] similarities; // holds for each other user , like mostSimilarUser
 	private int [] mostSimilarUser; // holds the most simlar userid based on person ratings
 	private Rating [][] ratings; // holds each users rating for each movie they rated
-	private int numUsers; // number of users 
 	private Movie [] movies;
 	
 	public PersonalizedRecomender( Movie[] movies, Rating [] ratings ) {
-		this.movies = movies;
-		this.numUsers = countUsers(ratings);
+		Movie [] moviesCopy= new Movie[movies.length];
+		for (int i =0;i<movies.length;i++) {
+			moviesCopy[i]=movies[i];
+		}
+			
+		this.movies = moviesCopy;
 		this.ratings = ratingByUser(ratings);
 		this.similarities = similaritiesCalculator(ratings);
 		this.mostSimilarUser = mostSimilarUser(this.similarities);
@@ -31,7 +34,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 */
 	public static double[][] similaritiesCalculator(Rating[] ratings) {
 		
-		double[][] similaritiesFound = new double [ratings.length][ratings.length];
+		double[][] similaritiesFound = new double [countUsers(ratings)][ratings.length];
 		
 		for(int i = 0; i < similaritiesFound.length; i++) {
 			for(int j = 0; j < similaritiesFound[i].length; j++) {
@@ -127,7 +130,6 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 */
 	
 	public static int countUsers(Rating[] ratings) {
-		//At the moment i am assuming all the ratings for each user are grouped together  
 		int tempUserId=ratings[0].getUserId();
 		int counter=1;
 		int LargestNum=0;
