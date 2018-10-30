@@ -21,7 +21,7 @@ public class RecommenderApplication
 	 */
 	public static void main(String[] args) 
 	{
-		// TODO Auto-generated method stub
+		
 		Scanner reader = new Scanner (System.in);
 		System.out.println("Please enter the path to your movies file." );
 		String moviePath = reader.next();
@@ -30,7 +30,7 @@ public class RecommenderApplication
 		{
 			movies = MovieLensFileReader.loadMovies(moviePath);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			
 			throw new IllegalArgumentException("Invalid movie path entered.");
 		}
 		//System.out.println(movies[0].getName());
@@ -42,48 +42,48 @@ public class RecommenderApplication
 			rating = MovieLensFileReader.loadRatings(ratingsPath);
 			//similaritiesCreator(rating);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			
 			throw new IllegalArgumentException("Invalid ratings path entered.");
 		}
-		
-		
+
+
 
 		IMovieRecommender recommended = new PopularRecommender(rating,movies);
 		System.out.println("Which type of Recommendation would you like? Popular or Personal.");
 		String recType = reader.next();
-		
+
 		if (recType.equalsIgnoreCase("popular")) {
-		
+
 		}
-		
+
 		if (recType.equalsIgnoreCase("personal")) {
-		recommended= new PersonalizedRecomender(movies,rating);
+			recommended= new PersonalizedRecomender(movies,rating);
 		} 
-		
-		
+
+
 
 		int userId = 0;
 		while(true) 
 		{
 			System.out.println("Which genre of movie would you like to watch?");
 			String genreWanted = reader.next();
-			
+
 			System.out.println("Please enter a user ID  or a negative number to quit.");
-			
+
 			userId = reader.nextInt();
 			if(userId < 0) 
 			{
-					return;
+				return;
 			}
 			System.out.println("Please enter the number of movies you want recommended.");
 			int numMovies = reader.nextInt();
-			
-			if (genreWanted.equals("ALL")) 
+
+			if (genreWanted.equalsIgnoreCase("ALL")) 
 			{
 				Movie[] m=recommended.recommend(userId, numMovies);
 				for(int i=0; i<m.length;i++) {
 					System.out.println(m[i].getName());
-					}
+				}
 			}
 			else
 			{
@@ -91,7 +91,7 @@ public class RecommenderApplication
 				recommended.recommend(userId, numMovies, genreWanted);
 				for(int i=0; i<m.length;i++) {
 					System.out.println(m[i].getName());
-					}
+				}
 			}
 		}
 	}
