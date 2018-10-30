@@ -1,5 +1,8 @@
 package recommendation.movies;
 import recommendation.movies.Movie;
+/** 
+ * @author Prince
+ */
 import recommendation.movies.Rating;
 import recommendation.interfaces.*;
 
@@ -18,7 +21,7 @@ public class PopularRecommender implements IMovieRecommender {
 			newRate[i] = rate[i]; 
 		}
 
-		//sorting algorithm to sort the Rating, and initialize it to the Rating attribute 
+		//Sorts ratings [] by rating
 		for (int i =0; i<rate.length; i++) {
 			Rating rating ;
 			for (int j=i+1;j<newRate.length;j++) {
@@ -35,16 +38,17 @@ public class PopularRecommender implements IMovieRecommender {
 
 		// movie Copy
 		Movie []  newMovie = new Movie [movie.length];
+		
 		for (int i=0;i<movie.length;i++) {
 			newMovie[i] = movie[i]; 
 		}
 
-
-		for (int i =0; i<rate.length; i++) {
-			int movieID = rate[i].getMovieId();
-			for (int j=0;j < newMovie.length;j++ ) {
+		// Sorts movie [] by movie id
+		for (int i =0; i<newMovie.length; i++) {
+			int movieID = newMovie[i].getId();
+			for (int j=i+1;j < newMovie.length;j++ ) {
 				int movieID2 = newMovie[j].getId();
-				if (movieID == movieID2) {
+				if (movieID > movieID2) {
 					Movie temp = newMovie[i];
 					newMovie[i] = newMovie[j];
 					newMovie[j] = temp;
@@ -53,6 +57,13 @@ public class PopularRecommender implements IMovieRecommender {
 		}
 		this.movies=newMovie;
 	}
+	
+	
+	public Movie [] testReturnSorted() {
+		return this.movies;
+	}
+	
+
 
 
 	/**
