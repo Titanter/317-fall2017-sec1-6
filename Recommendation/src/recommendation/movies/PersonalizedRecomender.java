@@ -3,6 +3,9 @@
  */
 package recommendation.movies;
 import recommendation.interfaces.*;
+
+import java.util.HashMap;
+
 import recommendation.fileio.*;
 /**
  * @author Alex, Philip, Prince, Tian-su
@@ -11,7 +14,7 @@ import recommendation.fileio.*;
 public class PersonalizedRecomender implements IMovieRecommender {
 	//PersonalizedRecommender 
 	private double [][] similarities; // holds for each other user , like mostSimilarUser
-	private int [] mostSimilarUser; // holds the most simlar userid based on person ratings
+	private HashMap <Integer,Integer> mostSimilarUser; // holds the most simlar userid based on person ratings
 	private Rating [][] ratings; // holds each users rating for each movie they rated
 	private Movie [] movies;
 
@@ -149,10 +152,11 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @param similarUsers
 	 * @return most similar other userID for each userID
 	 */
-	private static int [] mostSimilarUser (double [][] similarUsers){
+	private static HashMap <Integer,Integer> mostSimilarUser (double [][] similarUsers){
 
-		int [] similar= new int [similarUsers.length];
-
+		//int [] similar= new int [similarUsers.length];
+		HashMap <Integer,Integer> similar= new HashMap <Integer,Integer>();
+		
 		for (int i = 0; i < similarUsers.length; i++) {
 			double highest = 0;
 			int highestIndex = 0;
@@ -163,11 +167,9 @@ public class PersonalizedRecomender implements IMovieRecommender {
 					highestIndex = j+1;
 				}
 			}
-			if(highest == 0) {
-				similar[i] = -1;
-			}else {
-				similar[i] = highestIndex;
-			}
+			
+				similar.put(i, highestIndex);
+			
 		}
 		return similar; 
 	}
@@ -178,7 +180,8 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 */
 	public Movie [] recommend (int userId, int n) {
 
-		int mostSimilar = this.mostSimilarUser[userId];
+		//int mostSimilar = this.mostSimilarUser[userId];
+		int mostSimilar = mostSimilarUser.get(userId);
 		Rating [] user1Movies = this.ratings[userId];
 		Rating [] user2Movies = this.ratings[mostSimilar];
 
