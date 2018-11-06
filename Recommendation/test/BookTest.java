@@ -1,7 +1,11 @@
 /**
  * 
  */
+import java.io.IOException;
+
 import recommendation.book.Book;
+import recommendation.movies.Rating;
+import recommendation.fileio.*;
 /**
  * @author Alex Bellerive
  *
@@ -68,6 +72,23 @@ public class BookTest {
 				i++;
 			}	
 		}
+		Book [] Books;
+		Rating [] Ratings;
+		try {
+			Books = GoodReadsFileReader.loadBooks("..\\..\\317-fall2017-sec1-6\\Recommendation\\datafiles\\books\\books.csv");
+			Ratings= GoodReadsFileReader.loadRatings("..\\..\\317-fall2017-sec1-6\\Recommendation\\datafiles\\books\\ratings.csv");
+		} catch (IOException e) {
+			throw new IllegalArgumentException("Invalid entries entered.");
+		}
+		
+		System.out.println(Books.length);
+		System.out.println(Ratings.length);
+		
+		for(Rating a : Ratings) {
+			System.out.println(a.getUserId());
+		}
+	 
+		
 
 	}
 }
