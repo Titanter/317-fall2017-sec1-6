@@ -3,10 +3,10 @@
  */
 package recommendation.movies;
 import recommendation.interfaces.*;
-
 import java.util.HashMap;
-
+import java.util.ArrayList;
 import recommendation.fileio.*;
+
 /**
  * @author Alex, Philip, Prince, Tian-su
  *
@@ -15,17 +15,16 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	//PersonalizedRecommender 
 	private double [][] similarities; // holds for each other user , like mostSimilarUser
 	private HashMap <Integer,Integer> mostSimilarUser; // holds the most simlar userid based on person ratings
-	private Rating [][] ratings; // holds each users rating for each movie they rated
+	private HashMap<Integer, ArrayList<Rating>> ratings; // holds each users rating for each movie they rated
 	private Movie [] movies;
 
 	public PersonalizedRecomender( Movie[] movies, Rating [] ratings ) {
+		this.ratings = ratingByUser(ratings);
 		Movie [] moviesCopy= new Movie[movies.length];
 		for (int i =0;i<movies.length;i++) {
 			moviesCopy[i]=movies[i];
 		}
-
 		this.movies = moviesCopy;
-		this.ratings = ratingByUser(ratings);
 		this.similarities = similaritiesCalculator(ratings);
 		this.mostSimilarUser = mostSimilarUser(this.similarities);
 
@@ -81,30 +80,16 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @param ratings
 	 * @return all ratings made by userID for movies rated all the ratings of userid 1 is going to be in the array [1][...] 
 	 */
-	public static Rating [][] ratingByUser(Rating [] ratings){
-		int []numRatingsByUser = new int[countUsers(ratings)];
-
-		Rating [] [] individualRatings = new Rating [countUsers(ratings)+1][];
-		numRatingsByUser=countRatingsByUsers(ratings);
-
-
-		for (int i=0; i<individualRatings.length;i++) {
-			individualRatings[i]= new Rating[numRatingsByUser[i]];
-		}
-		int k=0;
-		//System.out.println(ratings.length);
-		for(int i=0; i<countUsers(ratings)+1; i++) {
-			for(int j=0; j<individualRatings[i].length;j++) {
-				individualRatings[ratings[k].getUserId()][j]=ratings[k];
-				k++;				
-				//individualRatings[ratings.getUserid][numRatingByUser]=ratings[i];		
+	public static HashMap<Integer, ArrayList<Rating>> ratingByUser(Rating [] ratings){
+		HashMap<Integer, ArrayList<Rating>> individualRatings = new HashMap<Integer, ArrayList<Rating>>();
+		int j=1;
+		for(int i=0; i< ratings.length;i++) {
+			ArrayList<Rating> userRatings = new ArrayList<Rating>();
+			for(; ratings[i].getUserId() == ratings[j].getUserId() ;j++) {
+			userRatings.add(ratings[j]);
 			}
-		} 
-
-		//System.out.println(individualRatings.length);
-
-		//..\\317-fall2017-sec1-6\\Recommendation\\datafiles\\sorted\\movies.csv
-
+			individualRatings.put(i, userRatings);
+		}
 		return individualRatings;
 	}
 
