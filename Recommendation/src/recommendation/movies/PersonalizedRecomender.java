@@ -5,13 +5,13 @@ package recommendation.movies;
 import recommendation.interfaces.*;
 import recommendation.fileio.*;
 /**
- * @author Alex, Philip, Prince, Tian-su
+ * @author Alex, Philip, Prince, Tian-Su
  *
  */
 public class PersonalizedRecomender implements IMovieRecommender {
 //PersonalizedRecommender 
 	private double [][] similarities; // holds for each other user , like mostSimilarUser
-	private int [] mostSimilarUser; // holds the most simlar userid based on person ratings
+	private int [] mostSimilarUser; // holds the most similar userid based on person ratings
 	private Rating [][] ratings; // holds each users rating for each movie they rated
 	private Movie [] movies;
 	
@@ -126,7 +126,7 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	/**
 	 * 
 	 * @param ratings
-	 * @return the ammount of total users found in the rating file
+	 * @return the amount of total users found in the rating file
 	 */
 	
 	public static int countUsers(Rating[] ratings) {
@@ -179,26 +179,77 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	public Movie [] recommend (int userId, int n) {
 		
 		int mostSimilar = this.mostSimilarUser[userId];
+		
+		if (mostSimilar == -1) {
+			Movie [] recommended = new Movie[n];
+			return recommended;
+		}
+		
 		Rating [] user1Movies = this.ratings[userId];
 		Rating [] user2Movies = this.ratings[mostSimilar];
+		int ratedCount = 0;
 		
-		/*Anything under here is just there to make sure the method works.
-		 * The idea here is that we want to go through the Rating[] of both 
-		 * users and find the top rated movies that user2 rated AND that 
-		 * user1 has NOT RATED. I don't know how the Rating[][] looks like 
-		 * or how it works, so I'm not sure how to approach this yet, but 
-		 * I know that its really similar to how the recommend method works
-		 * in the PopularRecommender class, so you can base yourself off how 
-		 * that one works for this.
-		 */
-		
-		
+		for (int i = 0; i < user1Movies.length; i++) {
+			for (int j = 0; j < user2Movies.length; j++) {
+				if (user1Movies[i].getMovieId() == user2Movies[j].getMovieId()) {
+					user2Movies[j] = new Rating("-1,-1,1");
+					ratedCount++;
+				}
+			}
+		}
 		
 		
-		Movie [] recommended = new Movie[n];
+		int unratedCount = user2Movies.length - ratedCount;
 		
-		return recommended;
-		// here this was created to remove compiler errors
+		Movie[] returnedMovie = new Movie[0];
+		
+		
+		if(unratedCount >= n) {
+			
+			Movie [] recommended = new Movie[n];
+			int count = 0;
+			
+			for (int i = 0; i < user2Movies.length; i++) {
+				if(user2Movies[i].getMovieId() != -1) {
+					for (int j = 0; j < this.movies.length; j++) {
+						if(user2Movies[i].getMovieId() == this.movies[j].getId()) {
+							recommended[count] = this.movies[j];
+							count++;
+						}
+					}
+				}
+				if(count == recommended.length) {
+					break;
+				}
+			}
+			
+			returnedMovie = recommended;
+			
+		}else if (unratedCount < n) {
+			
+			Movie [] recommended = new Movie[unratedCount];
+			int count = 0;
+			
+			for (int i = 0; i < user2Movies.length; i++) {
+				if(user2Movies[i].getMovieId() != -1) {
+					for (int j = 0; j < this.movies.length; j++) {
+						if(user2Movies[i].getMovieId() == this.movies[j].getId()) {
+							recommended[count] = this.movies[j];
+							count++;
+						}
+					}
+				}
+				if(count == recommended.length) {
+					break;
+				}
+			}
+			
+			returnedMovie = recommended;
+			
+		}
+		
+		return returnedMovie;
+
 	}
 	
 	
@@ -207,20 +258,65 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one of specific genre
 	 */
 	
-	public Movie [] recommend (int userId,int n, String genre) {
+	public Movie [] recommend (int userId, int n, String genre) {
 		
-		/*
-		 * Same thing here, but with the second recommend method from 
-		 * Popular Recommender.
-		 */
+		Movie[] recommendedMovie = recommend(userId, n);
+		int genreCount = 0;
 		
-		Movie test= new Movie("place holder so a");
-		Movie test2= new Movie(" movie array can be made");
-	Movie [] recomended= {test,test2};
+		for (int i = 0; i < recommendedMovie.length; i++) {
+			String[] genres = recommendedMovie[i].getGenres();
+			for (int j = 0; j < genres.length; j++) {
+				if(genres[j].equals(genre)) {
+					genreCount++;
+				}
+			}
+		}
+		
+		Movie[] returnedMovie = new Movie[0];
+		
+		if (genreCount >= n) {
+			
+			Movie[] recommended = new Movie[n];
+			int count = 0;
+			
+			for (int i = 0; i < recommendedMovie.length; i++) {
+				String[] genres = recommendedMovie[i].getGenres();
+				for (int j = 0; j < genres.length; j++) {
+					if(genres[j].equals(genre)) {
+						recommended[count] = recommendedMovie[i];
+						count++;
+					}
+				}
+				if(count == recommended.length) {
+					break;
+				}
+			}
+			
+			returnedMovie = recommended;
+			
+		} else if (genreCount <= n) {
+			
+			Movie[] recommended = new Movie[genreCount];
+			int count = 0;
+			
+			for (int i = 0; i < recommendedMovie.length; i++) {
+				String[] genres = recommendedMovie[i].getGenres();
+				for (int j = 0; j < genres.length; j++) {
+					if(genres[j].equals(genre)) {
+						recommended[count] = recommendedMovie[i];
+						count++;
+					}
+				}
+				if(count == recommended.length) {
+					break;
+				}
+			}
+			
+			returnedMovie = recommended;
+			
+		}
 	
-	return recomended;
-	// here this was created to remove compiler errors
-		
+		return returnedMovie;
 	}
 	
 }
