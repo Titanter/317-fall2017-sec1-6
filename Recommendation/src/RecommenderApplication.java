@@ -8,7 +8,7 @@
  */
 
 import recommendation.interfaces.*;
-import recommendation.book.*;
+//import recommendation.book.*;
 import recommendation.movies.*;
 import recommendation.fileio.*;
 import java.io.IOException;
@@ -22,57 +22,48 @@ public class RecommenderApplication
 	 */
 	public static void main(String[] args) 
 	{
-		Scanner reader = new Scanner (System.in);
-		System.out.println("Do you want a movie or a book");
-		String type=reader.next();
 		
-		//If its a movie 
-		if(type.equals("movie")|| type.equals("Movie")) {
-
-			// TODO Auto-generated method stub
-
-			System.out.println("Please enter the path to your movies file." );
-			String moviePath = reader.next();
-			Movie [] movies ;
-			try 
-			{
-				movies = MovieLensFileReader.loadMovies(moviePath);
-			} catch (IOException e) {
-				// TODO Auto-generated catch block
-				throw new IllegalArgumentException("Invalid movie path entered.");
-			}
-			//System.out.println(movies[0].getName());
-			System.out.println("Please enter the path to your ratings file.");
-			String ratingsPath = reader.next();
-			Rating [] rating;
-			try 
-			{
-				rating = MovieLensFileReader.loadRatings(ratingsPath);
-				//similaritiesCreator(rating);
-			} catch (IOException e) {
-				// TODO Auto-generated catch block
-				throw new IllegalArgumentException("Invalid ratings path entered.");
-			}
+		Scanner reader = new Scanner (System.in);
+		System.out.println("Please enter the path to your movies file." );
+		String moviePath = reader.next();
+		Movie [] movies ;
+		try 
+		{
+			movies = MovieLensFileReader.loadMovies(moviePath);
+		} catch (IOException e) {
+			
+			throw new IllegalArgumentException("Invalid movie path entered.");
+		}
+		//System.out.println(movies[0].getName());
+		System.out.println("Please enter the path to your ratings file.");
+		String ratingsPath = reader.next();
+		Rating [] rating;
+		try 
+		{
+			rating = MovieLensFileReader.loadRatings(ratingsPath);
+			//similaritiesCreator(rating);
+		} catch (IOException e) {
+			
+			throw new IllegalArgumentException("Invalid ratings path entered.");
+		}
 
 
 
-			IMovieRecommender recommended = new PopularRecommender(rating,movies);
-			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
-			String recType = reader.next();
+		IMovieRecommender recommended = new PopularRecommender(rating,movies);
+		System.out.println("Which type of Recommendation would you like? Popular or Personal.");
+		String recType = reader.next();
 
-			if (recType.equalsIgnoreCase("popular")) {
+		if (recType.equalsIgnoreCase("popular")) {
 
-			}
+		}
 
-			if (recType.equalsIgnoreCase("personal")) {
-				recommended= new PersonalizedRecomender(movies,rating);
-			} 
-
-
-
+		if (recType.equalsIgnoreCase("personal")) {
+			recommended= new PersonalizedRecomender(movies,rating);
+		} 
 			int userId = 0;
 			while(true) 
 			{
+
 				System.out.println("Which genre of movie would you like to watch?");
 				String genreWanted = reader.next();
 
@@ -103,8 +94,9 @@ public class RecommenderApplication
 				}
 			}
 		}
+	
 		//If its a Book  
-		else if (type.equalsIgnoreCase("book")) {
+		/*else if (type.equalsIgnoreCase("book")) {
 
 			System.out.println("Please enter the path to your book file." );
 			String bookPath = reader.next();
@@ -128,20 +120,22 @@ public class RecommenderApplication
 			catch (IOException e) {
 				// TODO Auto-generated catch block
 				throw new IllegalArgumentException("Invalid ratings path entered.");
+
+				Movie[] m=recommended.recommend(userId, numMovies);
+				recommended.recommend(userId, numMovies, genreWanted);
+				for(int i=0; i<m.length;i++) {
+					System.out.println(m[i].getName());
+				}
+
 			}
-			
- 
-
-
-
 
 		}
+		*/
 
 
 
 
 
 
-	}
 }
 

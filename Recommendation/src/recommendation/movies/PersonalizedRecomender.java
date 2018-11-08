@@ -3,29 +3,31 @@
  */
 package recommendation.movies;
 import recommendation.interfaces.*;
+import java.util.HashMap;
+import java.util.ArrayList;
 import recommendation.fileio.*;
+
 /**
  * @author Alex, Philip, Prince, Tian-Su
  *
  */
 public class PersonalizedRecomender implements IMovieRecommender {
-//PersonalizedRecommender 
+	//PersonalizedRecommender 
 	private double [][] similarities; // holds for each other user , like mostSimilarUser
-	private int [] mostSimilarUser; // holds the most similar userid based on person ratings
-	private Rating [][] ratings; // holds each users rating for each movie they rated
+	private HashMap <Integer,Integer> mostSimilarUser; // holds the most similar userid based on person ratings
+	private HashMap<Integer, ArrayList<Rating>> ratings; // holds each users rating for each movie they rated
 	private Movie [] movies;
-	
+
 	public PersonalizedRecomender( Movie[] movies, Rating [] ratings ) {
+		this.ratings = ratingByUser(ratings);
 		Movie [] moviesCopy= new Movie[movies.length];
 		for (int i =0;i<movies.length;i++) {
 			moviesCopy[i]=movies[i];
 		}
-			
 		this.movies = moviesCopy;
-		this.ratings = ratingByUser(ratings);
 		this.similarities = similaritiesCalculator(ratings);
 		this.mostSimilarUser = mostSimilarUser(this.similarities);
-		
+
 	}
 	/**
 	 * 
@@ -33,9 +35,9 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @return similarity rating to each other userID
 	 */
 	public static double[][] similaritiesCalculator(Rating[] ratings) {
-		
+
 		double[][] similaritiesFound = new double [countUsers(ratings)][ratings.length];
-		
+
 		for(int i = 0; i < similaritiesFound.length; i++) {
 			for(int j = 0; j < similaritiesFound[i].length; j++) {
 				if (!(i+1 == j+1)) {
@@ -78,62 +80,48 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @param ratings
 	 * @return all ratings made by userID for movies rated all the ratings of userid 1 is going to be in the array [1][...] 
 	 */
-	public static Rating [][] ratingByUser(Rating [] ratings){
-		int []numRatingsByUser = new int[countUsers(ratings)];
-
-		Rating [] [] individualRatings = new Rating [countUsers(ratings)+1][];
-		numRatingsByUser=countRatingsByUsers(ratings);
-
-
-		for (int i=0; i<individualRatings.length;i++) {
-		individualRatings[i]= new Rating[numRatingsByUser[i]];
-		}
-		int k=0;
-		//System.out.println(ratings.length);
-			for(int i=0; i<countUsers(ratings)+1; i++) {
-				for(int j=0; j<individualRatings[i].length;j++) {
-				individualRatings[ratings[k].getUserId()][j]=ratings[k];
-				k++;				
-			//individualRatings[ratings.getUserid][numRatingByUser]=ratings[i];		
+	public static HashMap<Integer, ArrayList<Rating>> ratingByUser(Rating [] ratings){
+		HashMap<Integer, ArrayList<Rating>> individualRatings = new HashMap<Integer, ArrayList<Rating>>();
+		int j=1;
+		for(int i=0; i< ratings.length;i++) {
+			ArrayList<Rating> userRatings = new ArrayList<Rating>();
+			for(; ratings[i].getUserId() == ratings[j].getUserId() ;j++) {
+			userRatings.add(ratings[j]);
 			}
-		} 
-			
-			//System.out.println(individualRatings.length);
-			
-			//..\\317-fall2017-sec1-6\\Recommendation\\datafiles\\sorted\\movies.csv
-		
+			individualRatings.put(i, userRatings);
+		}
 		return individualRatings;
 	}
-	
 
-	
-	
+
+
+
 	public static int[] countRatingsByUsers(Rating [] ratings) {
-		
+
 		int numberUsers=countUsers(ratings);
 		int [] ratingsByUsers= new int[numberUsers+1];
-		
+
 
 		for(int i=0;i<ratings.length;i++) {
 			ratingsByUsers[ratings[i].getUserId()]++;
-			
+
 		}
-		
+
 		return ratingsByUsers;
-		
+
 	}
-	
+
 	/**
 	 * 
 	 * @param ratings
 	 * @return the amount of total users found in the rating file
 	 */
-	
+
 	public static int countUsers(Rating[] ratings) {
 		int tempUserId=ratings[0].getUserId();
 		int counter=1;
 		int LargestNum=0;
-		
+
 		for (int i=1; i<ratings.length;i++) {
 			if (tempUserId != ratings[i].getUserId()) {
 				counter++;
@@ -141,17 +129,18 @@ public class PersonalizedRecomender implements IMovieRecommender {
 			}
 			tempUserId=ratings[i].getUserId();
 		}
-				return LargestNum;
+		return LargestNum;
 	}
-	
+
 	/**
 	 * 
 	 * @param similarUsers
 	 * @return most similar other userID for each userID
 	 */
-	private static int [] mostSimilarUser (double [][] similarUsers){
-		
-		int [] similar= new int [similarUsers.length];
+	private static HashMap <Integer,Integer> mostSimilarUser (double [][] similarUsers){
+
+		//int [] similar= new int [similarUsers.length];
+		HashMap <Integer,Integer> similar= new HashMap <Integer,Integer>();
 		
 		for (int i = 0; i < similarUsers.length; i++) {
 			double highest = 0;
@@ -163,22 +152,21 @@ public class PersonalizedRecomender implements IMovieRecommender {
 					highestIndex = j+1;
 				}
 			}
-			if(highest == 0) {
-				similar[i] = -1;
-			}else {
-				similar[i] = highestIndex;
-			}
+			
+				similar.put(i, highestIndex);
+			
 		}
 		return similar; 
 	}
-	
+
 	/**
 	 * @param int userId, int n
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one
 	 */
 	public Movie [] recommend (int userId, int n) {
+
 		
-		int mostSimilar = this.mostSimilarUser[userId];
+		int mostSimilar = this.mostSimilarUser<userId>;
 		
 		if (mostSimilar == -1) {
 			Movie [] recommended = new Movie[n];
@@ -251,8 +239,8 @@ public class PersonalizedRecomender implements IMovieRecommender {
 		return returnedMovie;
 
 	}
-	
-	
+
+
 	/**
 	 * @param int userId, int n
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one of specific genre
@@ -318,5 +306,5 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	
 		return returnedMovie;
 	}
-	
+
 }
