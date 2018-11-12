@@ -166,28 +166,28 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	public Movie [] recommend (int userId, int n) {
 
 		
-		int mostSimilar = this.mostSimilarUser<userId>;
+		int mostSimilar = this.mostSimilarUser.get(userId);
 		
 		if (mostSimilar == -1) {
 			Movie [] recommended = new Movie[n];
 			return recommended;
 		}
 		
-		Rating [] user1Movies = this.ratings[userId];
-		Rating [] user2Movies = this.ratings[mostSimilar];
+		ArrayList<Rating> user1Movies = this.ratings.get(userId);
+		ArrayList<Rating> user2Movies = this.ratings.get(mostSimilar);
 		int ratedCount = 0;
 		
-		for (int i = 0; i < user1Movies.length; i++) {
-			for (int j = 0; j < user2Movies.length; j++) {
-				if (user1Movies[i].getMovieId() == user2Movies[j].getMovieId()) {
-					user2Movies[j] = new Rating("-1,-1,1");
+		for (int i = 0; i < user1Movies.size(); i++) {
+			for (int j = 0; j < user2Movies.size(); j++) {
+				if (user1Movies.get(i).getMovieId() == user2Movies.get(j).getMovieId()) {
+					user2Movies.set(j, new Rating("-1,-1,1"));
 					ratedCount++;
 				}
 			}
 		}
 		
 		
-		int unratedCount = user2Movies.length - ratedCount;
+		int unratedCount = user2Movies.size() - ratedCount;
 		
 		Movie[] returnedMovie = new Movie[0];
 		
@@ -197,10 +197,10 @@ public class PersonalizedRecomender implements IMovieRecommender {
 			Movie [] recommended = new Movie[n];
 			int count = 0;
 			
-			for (int i = 0; i < user2Movies.length; i++) {
-				if(user2Movies[i].getMovieId() != -1) {
+			for (int i = 0; i < user2Movies.size(); i++) {
+				if(user2Movies.get(i).getMovieId() != -1) {
 					for (int j = 0; j < this.movies.length; j++) {
-						if(user2Movies[i].getMovieId() == this.movies[j].getId()) {
+						if(user2Movies.get(i).getMovieId() == this.movies[j].getId()) {
 							recommended[count] = this.movies[j];
 							count++;
 						}
@@ -218,10 +218,10 @@ public class PersonalizedRecomender implements IMovieRecommender {
 			Movie [] recommended = new Movie[unratedCount];
 			int count = 0;
 			
-			for (int i = 0; i < user2Movies.length; i++) {
-				if(user2Movies[i].getMovieId() != -1) {
+			for (int i = 0; i < user2Movies.size(); i++) {
+				if(user2Movies.get(i).getMovieId() != -1) {
 					for (int j = 0; j < this.movies.length; j++) {
-						if(user2Movies[i].getMovieId() == this.movies[j].getId()) {
+						if(user2Movies.get(i).getMovieId() == this.movies[j].getId()) {
 							recommended[count] = this.movies[j];
 							count++;
 						}
