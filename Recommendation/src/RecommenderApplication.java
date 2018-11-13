@@ -27,7 +27,7 @@ public class RecommenderApplication
 		String type=reader.next();
 		
 		//If its a movie 
-		if(type.equals("movie")|| type.equals("Movie")) {
+		if(type.equalsIgnoreCase("movie")) {
 
 			// TODO Auto-generated method stub
 
@@ -67,8 +67,6 @@ public class RecommenderApplication
 			if (recType.equalsIgnoreCase("personal")) {
 				recommended= new PersonalizedRecomender(movies,rating);
 			} 
-
-
 
 			int userId = 0;
 			while(true) 
@@ -130,18 +128,11 @@ public class RecommenderApplication
 				throw new IllegalArgumentException("Invalid ratings path entered.");
 			}
 			
- 
-
-
-
-
+			
+			
 		}
 
-
-
-
-
-
 	}
+	
 }
 
