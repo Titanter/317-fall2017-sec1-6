@@ -89,7 +89,7 @@ public class PersonalizedRecomenderTest {
 	    }
 	    
 	    //Tests for ratingByUser
-	    Rating [] [] TestDoub=(PersonalizedRecomender.ratingByUser(testCouting));
+	   /* Rating [] [] TestDoub=(PersonalizedRecomender.ratingByUser(testCouting));
 	    if(TestDoub[5][0].getRating()==9.5) {
 	    System.out.println("Pass the first rating for user 5 is "+TestDoub[5][0].getRating());
 	    }

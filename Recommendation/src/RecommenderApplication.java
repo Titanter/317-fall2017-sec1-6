@@ -130,7 +130,31 @@ public class RecommenderApplication
 				throw new IllegalArgumentException("Invalid ratings path entered.");
 
 			}
-			
+			IMovieRecommender recommended = new PopularRecommender(rating,books);
+			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
+			String recType = reader.next();
+
+			if (recType.equalsIgnoreCase("popular")) {
+
+			}
+
+			if (recType.equalsIgnoreCase("personal")) {
+				recommended= new PersonalizedRecomender(books,rating);
+			} 
+
+				int userId = 0;
+				while(true) 
+				{
+
+					System.out.println("Please enter a user ID  or a negative number to quit.");
+					userId = reader.nextInt();
+					if(userId < 0) 
+					{
+						return;
+					}
+					System.out.println("Please enter the number of books you want recommended.");
+					int numMovies = reader.nextInt();
+				}
 			
 			
 		}
