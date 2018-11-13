@@ -12,7 +12,7 @@ import recommendation.movies.Rating;
  * @author 1733565
  *
  */
-public class PersonalizedRecommender <T extends Item> implements IRecommender {
+public class PersonalizedRecommender <T extends Item> implements IRecommender<T> {
 	private double [][] similarities; // holds for each other user , like mostSimilarUser
 	private HashMap <Integer,Integer> mostSimilarUser; // holds the most similar userid based on person ratings
 	private HashMap<Integer, ArrayList<Rating>> ratings; // holds each users rating for each movie they rated
@@ -191,54 +191,54 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender {
 
 		int unratedCount = user2Movies.size() - ratedCount;
 
-		Movie[] returnedMovie = new Movie[0];
+		ArrayList <T> returnedItem = new ArrayList<T>();
 
 
 		if(unratedCount >= n) {
 
-			Movie [] recommended = new Movie[n];
+			ArrayList <T> recommended = new ArrayList<T>();
 			int count = 0;
 
 			for (int i = 0; i < user2Movies.size(); i++) {
 				if(user2Movies.get(i).getMovieId() != -1) {
-					for (int j = 0; j < this.movies.length; j++) {
-						if(user2Movies.get(i).getMovieId() == this.movies[j].getId()) {
-							recommended[count] = this.movies[j];
+					for (int j = 0; j < this.type.size(); j++) {
+						if(user2Movies.get(i).getMovieId() == this.type.get(j).getId()) {
+							recommended.add (this.type.get(j));
 							count++;
 						}
 					}
 				}
-				if(count == recommended.length) {
+				if(count == n) {
 					break;
 				}
 			}
 
-			returnedMovie = recommended;
+			returnedItem = recommended;
 
 		}else if (unratedCount < n) {
 
-			Movie [] recommended = new Movie[unratedCount];
+			ArrayList<T> recommended = new ArrayList<T>();
 			int count = 0;
 
 			for (int i = 0; i < user2Movies.size(); i++) {
 				if(user2Movies.get(i).getMovieId() != -1) {
-					for (int j = 0; j < this.movies.length; j++) {
-						if(user2Movies.get(i).getMovieId() == this.movies[j].getId()) {
-							recommended[count] = this.movies[j];
+					for (int j = 0; j < this.type.size(); j++) {
+						if(user2Movies.get(i).getMovieId() == this.type.get(j).getId()) {
+							recommended.add(type.get(j));
 							count++;
 						}
 					}
 				}
-				if(count == recommended.length) {
+				if(count ==unratedCount) {
 					break;
 				}
 			}
 
-			returnedMovie = recommended;
+			returnedItem = recommended;
 
 		}
 
-		return returnedMovie;
+		return returnedItem;
 
 	}
 

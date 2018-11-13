@@ -7,7 +7,7 @@
  *
  */
 import recommendation.movies.*;
-
+import recommendation.interfaces.*;
 import java.io.IOException;
 
 import recommendation.fileio.*;
@@ -22,7 +22,7 @@ public class PersonalizedRecomenderTest {
 		mostSimilarUser
 		
 		similaritiesCalculator
-		mostSimilarUser*/
+		mostSimilarUser
 		
 		
 		Movie [] movies;
@@ -109,7 +109,7 @@ public class PersonalizedRecomenderTest {
 	   // int [] testMostSim=PersonalizedRecomender.mostSimilarUser(TestDoub);
 	    System.out.println(testMostSim[1]);
 	    */
-	    
+		
 	    
 	}
 

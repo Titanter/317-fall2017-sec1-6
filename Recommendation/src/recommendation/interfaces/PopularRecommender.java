@@ -13,7 +13,7 @@ public class PopularRecommender<T extends Item> implements IRecommender <T>
 	private ArrayList<T> type ;
 	private Rating [] ratings ;
 	
-		public PopularRecommender(Rating [] rate, ArrayList<T> type) {
+		public PopularRecommender(Rating [] rate, T[] type) {
 
 			Rating []  newRate = new Rating [rate.length];
 			for (int i=0;i<rate.length;i++) {
@@ -35,8 +35,8 @@ public class PopularRecommender<T extends Item> implements IRecommender <T>
 
 			ArrayList<T> newType = new ArrayList<T>();
 			
-			for (int i=0;i<type.size();i++) {
-				newType.set(i, type.get(i));
+			for (int i=0;i<type.length;i++) {
+				newType.set(i, type[i]);
 			}
 
 			for (int i =0; i<newType.size(); i++) {

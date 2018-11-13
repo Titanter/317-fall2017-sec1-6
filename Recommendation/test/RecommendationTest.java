@@ -1,6 +1,5 @@
 import recommendation.movies.Movie;
 import recommendation.movies.Rating;
-import recommendation.movies.PopularRecommender;
 /**
  * @author team6
  *
@@ -10,6 +9,7 @@ public class RecommendationTest {
 	
 	
 	public static void main (String [] args) {
+		/*
 		//trying to test the PopularRecommender Method 
 		//String[] genre =  {"Adventure|Animation|Children|Comedy|Fantasy"};
 		//String genre2 = "Comedy";
@@ -45,7 +45,7 @@ public class RecommendationTest {
 		for (int i=0;i<sortingRating.length;i++) {
 			System.out.println(y[i].getUserId());
 		}
-	
+	*/
 	}
 
 }
