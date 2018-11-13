@@ -74,8 +74,8 @@ public class PopularMovieRecommender extends PopularRecommender <Movie>  impleme
 							count++;
 						}
 					}
-					//Tian-su what should this count be equal to? because in the other recommend it is unratedCount
-					if(count == recommended.size()) {
+
+					if(count == n) {
 						break;
 					}
 				}
