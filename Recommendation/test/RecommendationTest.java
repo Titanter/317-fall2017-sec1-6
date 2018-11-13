@@ -11,8 +11,8 @@ public class RecommendationTest {
 	
 	public static void main (String [] args) {
 		//trying to test the PopularRecommender Method 
-		String[] genre =  {"Adventure|Animation|Children|Comedy|Fantasy"};
-		String genre2 = "Comedy";
+		//String[] genre =  {"Adventure|Animation|Children|Comedy|Fantasy"};
+		//String genre2 = "Comedy";
 		Movie movie1 = new Movie("1,Toy Story (1995),Adventure|Animation|Children|Comedy|Fantasy");
 		Movie movie2 = new Movie("2,Jumanji (1995),Adventure|Children|Fantasy");
 		Movie movie3 = new Movie("3,Grumpier Old Men (1995),Comedy|Romance");
@@ -34,15 +34,16 @@ public class RecommendationTest {
 		
 		//System.out.println();
 		Movie [] test1 = test.recommend(5, 5);
-		Movie [] test2 = test.recommend(5, 5, genre2);
+		//Movie [] test2 = test.recommend(5, 5, genre2);
 		for(int i=0; i<test1.length; i++) {
 		//System.out.println(test1[i].getId());
 		//System.out.println(test2[0].hasGenre(genre2));
 		}
 		PopularRecommender  Sorted = new PopularRecommender(sortingRating,sortingMovie);
-		Movie [] x =Sorted.testReturnSorted();
-		for (int i=0;i<sortingMovie.length;i++) {
-			System.out.println(x[i].getId());
+		//Movie [] x =Sorted.testReturnSorted();
+		Rating [] y = Sorted.testReturnSortedTwoPointOh();
+		for (int i=0;i<sortingRating.length;i++) {
+			System.out.println(y[i].getUserId());
 		}
 	
 	}

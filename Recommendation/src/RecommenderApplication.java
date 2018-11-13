@@ -8,8 +8,9 @@
  */
 
 import recommendation.interfaces.*;
+//import recommendation.book.*;
 import recommendation.movies.*;
-import recommendation.fileio.MovieLensFileReader;
+import recommendation.fileio.*;
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -59,40 +60,82 @@ public class RecommenderApplication
 		if (recType.equalsIgnoreCase("personal")) {
 			recommended= new PersonalizedRecomender(movies,rating);
 		} 
-
-
-
-		int userId = 0;
-		while(true) 
-		{
-			System.out.println("Which genre of movie would you like to watch?");
-			String genreWanted = reader.next();
-
-			System.out.println("Please enter a user ID  or a negative number to quit.");
-
-			userId = reader.nextInt();
-			if(userId < 0) 
+			int userId = 0;
+			while(true) 
 			{
-				return;
-			}
-			System.out.println("Please enter the number of movies you want recommended.");
-			int numMovies = reader.nextInt();
 
-			if (genreWanted.equalsIgnoreCase("ALL")) 
-			{
-				Movie[] m=recommended.recommend(userId, numMovies);
-				for(int i=0; i<m.length;i++) {
-					System.out.println(m[i].getName());
+				System.out.println("Which genre of movie would you like to watch?");
+				String genreWanted = reader.next();
+
+				System.out.println("Please enter a user ID  or a negative number to quit.");
+
+				userId = reader.nextInt();
+				if(userId < 0) 
+				{
+					return;
+				}
+				System.out.println("Please enter the number of movies you want recommended.");
+				int numMovies = reader.nextInt();
+
+				if (genreWanted.equals("ALL")) 
+				{
+					Movie[] m=recommended.recommend(userId, numMovies);
+					for(int i=0; i<m.length;i++) {
+						System.out.println(m[i].getName());
+					}
+				}
+				else
+				{
+					Movie[] m=recommended.recommend(userId, numMovies);
+					recommended.recommend(userId, numMovies, genreWanted);
+					for(int i=0; i<m.length;i++) {
+						System.out.println(m[i].getName());
+					}
 				}
 			}
-			else
+		}
+	
+		//If its a Book  
+		/*else if (type.equalsIgnoreCase("book")) {
+
+			System.out.println("Please enter the path to your book file." );
+			String bookPath = reader.next();
+			Book [] books ;
+			try 
 			{
+				books = GoodReadsFileReader.loadBooks(bookPath);
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				throw new IllegalArgumentException("Invalid book path entered.");
+			}
+			
+			System.out.println("Please enter the path to your ratings file.");
+			String ratingsPath = reader.next();
+			Rating [] rating;
+			try 
+			{
+				rating = GoodReadsFileReader.loadRatings(ratingsPath);
+				//similaritiesCreator(rating);
+			} 
+			catch (IOException e) {
+				// TODO Auto-generated catch block
+				throw new IllegalArgumentException("Invalid ratings path entered.");
+
 				Movie[] m=recommended.recommend(userId, numMovies);
 				recommended.recommend(userId, numMovies, genreWanted);
 				for(int i=0; i<m.length;i++) {
 					System.out.println(m[i].getName());
 				}
+
 			}
+
 		}
-	}
+		*/
+
+
+
+
+
+
 }
+

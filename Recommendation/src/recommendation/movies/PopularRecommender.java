@@ -63,7 +63,9 @@ public class PopularRecommender implements IMovieRecommender {
 		return this.movies;
 	}
 	
-
+	public Rating [] testReturnSortedTwoPointOh() {
+		return this.ratings;
+	}
 
 
 	/**
