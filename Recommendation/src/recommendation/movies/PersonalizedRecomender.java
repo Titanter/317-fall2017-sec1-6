@@ -163,16 +163,12 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 * @param int userId, int n
 	 * @return the Movie[] of size [n] if not enough movies it returns a smaller one
 	 */
-	public Movie [] recommend (int userId, int n) {
-
-		
-		int mostSimilar = this.mostSimilarUser.get(userId);
-		
+	public Movie [] recommend (int userId, int n) {	
+		int mostSimilar = this.mostSimilarUser.get(userId);	
 		if (mostSimilar == -1) {
 			Movie [] recommended = new Movie[n];
 			return recommended;
 		}
-		
 		ArrayList<Rating> user1Movies = this.ratings.get(userId);
 		ArrayList<Rating> user2Movies = this.ratings.get(mostSimilar);
 		int ratedCount = 0;
@@ -185,18 +181,11 @@ public class PersonalizedRecomender implements IMovieRecommender {
 				}
 			}
 		}
-		
-		
 		int unratedCount = user2Movies.size() - ratedCount;
-		
 		Movie[] returnedMovie = new Movie[0];
-		
-		
 		if(unratedCount >= n) {
-			
 			Movie [] recommended = new Movie[n];
 			int count = 0;
-			
 			for (int i = 0; i < user2Movies.size(); i++) {
 				if(user2Movies.get(i).getMovieId() != -1) {
 					for (int j = 0; j < this.movies.length; j++) {
@@ -210,14 +199,10 @@ public class PersonalizedRecomender implements IMovieRecommender {
 					break;
 				}
 			}
-			
-			returnedMovie = recommended;
-			
+			returnedMovie = recommended;	
 		}else if (unratedCount < n) {
-			
 			Movie [] recommended = new Movie[unratedCount];
 			int count = 0;
-			
 			for (int i = 0; i < user2Movies.size(); i++) {
 				if(user2Movies.get(i).getMovieId() != -1) {
 					for (int j = 0; j < this.movies.length; j++) {
@@ -231,15 +216,10 @@ public class PersonalizedRecomender implements IMovieRecommender {
 					break;
 				}
 			}
-			
 			returnedMovie = recommended;
-			
 		}
-		
 		return returnedMovie;
-
 	}
-
 
 	/**
 	 * @param int userId, int n
@@ -247,10 +227,8 @@ public class PersonalizedRecomender implements IMovieRecommender {
 	 */
 	
 	public Movie [] recommend (int userId, int n, String genre) {
-		
 		Movie[] recommendedMovie = recommend(userId, n);
 		int genreCount = 0;
-		
 		for (int i = 0; i < recommendedMovie.length; i++) {
 			String[] genres = recommendedMovie[i].getGenres();
 			for (int j = 0; j < genres.length; j++) {
@@ -259,14 +237,10 @@ public class PersonalizedRecomender implements IMovieRecommender {
 				}
 			}
 		}
-		
 		Movie[] returnedMovie = new Movie[0];
-		
-		if (genreCount >= n) {
-			
+		if (genreCount >= n) {	
 			Movie[] recommended = new Movie[n];
 			int count = 0;
-			
 			for (int i = 0; i < recommendedMovie.length; i++) {
 				String[] genres = recommendedMovie[i].getGenres();
 				for (int j = 0; j < genres.length; j++) {
@@ -279,14 +253,10 @@ public class PersonalizedRecomender implements IMovieRecommender {
 					break;
 				}
 			}
-			
-			returnedMovie = recommended;
-			
+			returnedMovie = recommended;	
 		} else if (genreCount <= n) {
-			
 			Movie[] recommended = new Movie[genreCount];
 			int count = 0;
-			
 			for (int i = 0; i < recommendedMovie.length; i++) {
 				String[] genres = recommendedMovie[i].getGenres();
 				for (int j = 0; j < genres.length; j++) {
@@ -299,11 +269,8 @@ public class PersonalizedRecomender implements IMovieRecommender {
 					break;
 				}
 			}
-			
-			returnedMovie = recommended;
-			
+			returnedMovie = recommended;	
 		}
-	
 		return returnedMovie;
 	}
 

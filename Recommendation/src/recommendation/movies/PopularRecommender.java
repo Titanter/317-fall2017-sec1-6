@@ -1,5 +1,6 @@
 package recommendation.movies;
 import recommendation.movies.Movie;
+import java.util.ArrayList;
 /** 
  * @author Prince
  */
@@ -75,25 +76,19 @@ public class PopularRecommender implements IMovieRecommender {
 	 * @return a Movie[] An array of Movies that the user hasn't rated yet
 	 */
 	@Override
-	public Movie[] recommend(int userid, int n) {
-
-
+	public ArrayList<Movie> recommend(int userid, int n) {
 		int ratedCount = 0;
 		int ratedCounter = 0;
 		int unratedCount = 0;
-
 		Movie [] movies = this.movies;
 		Rating [] ratings = this.ratings;
-
 		for(int i = 0; i < ratings.length; i++) {
 			int ratingId = ratings[i].getUserId();
 			if(userid == ratingId) {
 				ratedCount++;
 			}
 		}
-
 		Rating[] ratedMovies = new Rating[ratedCount];
-
 		for(int i = 0; i < ratings.length; i++) {
 			int ratingId = ratings[i].getUserId();
 			if(userid == ratingId) {
@@ -101,7 +96,6 @@ public class PopularRecommender implements IMovieRecommender {
 				ratedCounter++;
 			}
 		}
-
 		for(int i = 0; i < movies.length; i++) {
 			int movieId = movies[i].getId();
 			boolean notRated = true;
@@ -115,15 +109,11 @@ public class PopularRecommender implements IMovieRecommender {
 				unratedCount++;
 			}
 		}
-
-		Movie[] returnedMovie = new Movie[0];
-
+		ArrayList<Movie> returnedMovie = new ArrayList<Movie>();
 		if(unratedCount >= n) {
-
-			Movie[] TopMovies = new Movie[n];
+			ArrayList<Movie> TopMovies = new ArrayList<Movie>();
 			int count = 0; 
-
-			while (count < TopMovies.length) {
+			while (count < n) {
 				for(int i = 0; i < movies.length; i++) {
 					int movieId = movies[i].getId();
 					boolean notRated = true;
@@ -134,23 +124,19 @@ public class PopularRecommender implements IMovieRecommender {
 						}
 					}
 					if(notRated == true) {
-						TopMovies[count] = movies[i];
+						TopMovies.set(count, movies[i]);
 						count++;
 					}
-					if(count == TopMovies.length) {
+					if(count == n) {
 						break;
 					}
 				}
 			}
-
 			returnedMovie = TopMovies;
-
 		}else if(unratedCount < n) {
-
-			Movie[] TopMovies = new Movie[unratedCount];
+			ArrayList<Movie> TopMovies = new ArrayList<Movie>();
 			int count = 0; 
-
-			while (count < TopMovies.length) {
+			while (count < unratedCount) {
 				for(int i = 0; i < movies.length; i++) {
 					int movieId = movies[i].getId();
 					boolean notRated = true;
@@ -161,21 +147,17 @@ public class PopularRecommender implements IMovieRecommender {
 						}
 					}
 					if(notRated == true) {
-						TopMovies[count] = movies[i];
+						TopMovies.set(count, movies[i]);
 						count++;
 					}
-					if(count == TopMovies.length) {
+					if(count == unratedCount) {
 						break;
 					}
 				}
 			}
-
 			returnedMovie = TopMovies;
-
 		}
-
 		return returnedMovie;
-
 	}
 
 	/**
@@ -185,7 +167,7 @@ public class PopularRecommender implements IMovieRecommender {
 	 * @returnAn Movie [] array of Movies that matches the user's given genre
 	 */
 	@Override
-	public Movie[] recommend(int userid, int n, String genre) {
+	public ArrayList<Movie> recommend(int userid, int n, String genre) {
 
 		int genreCount = 0;
 
@@ -200,7 +182,7 @@ public class PopularRecommender implements IMovieRecommender {
 			}
 		}
 
-		Movie[] GenreMovies = new Movie[genreCount];
+		ArrayList<Movie> GenreMovies = new ArrayList<Movie>();
 		int count = 0;
 
 		while(count < genreCount) {
@@ -209,7 +191,7 @@ public class PopularRecommender implements IMovieRecommender {
 				int movieId = movies[i].getId();
 				if(userid == movieId) {
 					if(movies[i].hasGenre(genre)) {
-						GenreMovies[count] = movies[i];
+						GenreMovies.set(count, movies[i]);
 					}
 				}
 			}
