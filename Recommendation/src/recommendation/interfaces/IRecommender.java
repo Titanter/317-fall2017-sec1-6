@@ -3,6 +3,8 @@
  */
 package recommendation.interfaces;
 
+import java.util.ArrayList;
+
 /**
  * @author 1334608
  *
@@ -10,6 +12,6 @@ package recommendation.interfaces;
 public interface IRecommender <T> 
 {
 
-	 T[] recommend();
+	 ArrayList<T> recommend(int userId, int n);
 	
 }
