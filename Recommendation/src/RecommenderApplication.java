@@ -22,10 +22,9 @@ public class RecommenderApplication
 	 */
 	public static void main(String[] args) 
 	{
-		Scanner reader = new Scanner (System.in);
-		System.out.println("Do you want a movie or a book");
-		String type=reader.next();
-		
+		Scanner reader = new Scanner(System.in);
+		System.out.println("Enter if you want a movie or book");
+		String type = reader.next();
 		//If its a movie 
 		if(type.equalsIgnoreCase("movie")) {
 
@@ -56,21 +55,23 @@ public class RecommenderApplication
 
 
 
-			IMovieRecommender recommended = new PopularRecommender(rating,movies);
-			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
-			String recType = reader.next();
 
-			if (recType.equalsIgnoreCase("popular")) {
+		IMovieRecommender recommended = new PopularRecommender(rating,movies);
+		System.out.println("Which type of Recommendation would you like? Popular or Personal.");
+		String recType = reader.next();
 
-			}
+		if (recType.equalsIgnoreCase("popular")) {
 
-			if (recType.equalsIgnoreCase("personal")) {
-				recommended= new PersonalizedRecomender(movies,rating);
-			} 
+		}
+
+		if (recType.equalsIgnoreCase("personal")) {
+			recommended= new PersonalizedRecomender(movies,rating);
+		} 
 
 			int userId = 0;
 			while(true) 
 			{
+
 				System.out.println("Which genre of movie would you like to watch?");
 				String genreWanted = reader.next();
 
@@ -101,6 +102,7 @@ public class RecommenderApplication
 				}
 			}
 		}
+	
 		//If its a Book  
 		else if (type.equalsIgnoreCase("book")) {
 
@@ -126,11 +128,13 @@ public class RecommenderApplication
 			catch (IOException e) {
 				// TODO Auto-generated catch block
 				throw new IllegalArgumentException("Invalid ratings path entered.");
+
 			}
 			
 			
 			
 		}
+		
 
 	}
 	
