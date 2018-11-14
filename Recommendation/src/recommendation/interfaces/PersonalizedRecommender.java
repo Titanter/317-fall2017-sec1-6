@@ -167,7 +167,7 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 	 * @return
 	 */
 	public ArrayList<T> recommend (int userId, int n) {
-		
+		// this if was added so the app doesnt crash if the id does not exist
 		if (mostSimilarUser.get(userId)==null)
 		{
 			ArrayList<T>  recommended = new ArrayList<T>();
