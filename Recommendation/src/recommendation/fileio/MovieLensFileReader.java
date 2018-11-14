@@ -6,7 +6,6 @@ package recommendation.fileio;
 import recommendation.movies.*;
 
 import java.io.IOException;
-import java.nio.*;
 import java.nio.file.*;
 import java.util.List;
 

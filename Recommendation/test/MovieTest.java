@@ -67,7 +67,7 @@ public class MovieTest {
 		//System.out.println(genres[0]);
 		
 		for (int i =0; i<genres.length;i++) {
-			if(test2.getGenre()[i].equals( genres[i])) {
+			if(test2.getGenres()[i].equals( genres[i])) {
 				System.out.println("Genre at " +i + " : Pass"); 				
 			}
 			else {
@@ -75,8 +75,8 @@ public class MovieTest {
 			}
 		}
 		
-		boolean result = test1.hasGenres("Comedy");
-		boolean result2 = test1.hasGenres("Horror");
+		boolean result = test1.hasGenre("Comedy");
+		boolean result2 = test1.hasGenre("Horror");
 		if (result) 
 		{
 			System.out.println("Has result: Pass");

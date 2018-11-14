@@ -80,7 +80,7 @@ public class Movie implements Item {
 	 * 
 	 * @return genres of movie in array
 	 */
-	public String [] getGenre() {
+	public String [] getGenres() {
 		String [] copyGenre = new String [this.genre.length];
 		for (int i=0; i< this.genre.length;i++) {
 			copyGenre[i] = this.genre[i];			
@@ -94,7 +94,7 @@ public class Movie implements Item {
 	 * @param newGenre
 	 * @return boolean if genre is in array
 	 */
-	public boolean hasGenres(String newGenre) {
+	public boolean hasGenre(String newGenre) {
 		for (int i = 0 ; i < this.genre.length; i++) {
 		if (this.genre[i].equals(newGenre) ) {
 			return true;

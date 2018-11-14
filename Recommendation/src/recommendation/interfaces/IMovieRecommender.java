@@ -3,17 +3,16 @@
  */
 package recommendation.interfaces;
 import recommendation.movies.*;
+import java.util.ArrayList;
 
 /**
  * @author Alex
  *
  */
-public interface IMovieRecommender {
+public interface IMovieRecommender extends IRecommender<Movie>
+{
 	
-	Movie [] recommend(int userId, int n);
-	Movie [] recommend(int userId,int n, String genre);
-	
-	
-	
+	ArrayList<Movie> recommend(int userId, int n);
+	ArrayList<Movie> recommend(int userId,int n, String genre);	
 
 }
