@@ -6,7 +6,7 @@ package recommendation.movies;
 import java.util.ArrayList;
 
 import recommendation.interfaces.IMovieRecommender;
-import recommendation.interfaces.Item;
+//import recommendation.interfaces.Item;
 import recommendation.interfaces.PopularRecommender;
 /**
  * @author 1733565
@@ -15,8 +15,6 @@ import recommendation.interfaces.PopularRecommender;
 public class PopularMovieRecommender extends PopularRecommender <Movie>  implements IMovieRecommender  {
 	
 	public PopularMovieRecommender (Movie [] movies, Rating [] ratings) {
-		
-		
 		super(ratings,movies);
 		
 	}

@@ -5,7 +5,7 @@ package recommendation.interfaces;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import recommendation.movies.Movie;
+//import recommendation.movies.Movie;
 import recommendation.movies.Rating;
 
 /**
@@ -19,7 +19,7 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 	private ArrayList <T> type;
 	
 
-	public PersonalizedRecommender ( T[] item, Rating [] ratings ) {
+	public PersonalizedRecommender  ( T[] item, Rating [] ratings ) {
 		this.ratings = ratingByUser(ratings);
 		ArrayList <T>  itemCopy= new ArrayList<T>();
 		for (int i =0;i<item.length;i++) {

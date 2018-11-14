@@ -12,6 +12,7 @@ import recommendation.book.*;
 import recommendation.movies.*;
 import recommendation.fileio.*;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class RecommenderApplication  
@@ -55,8 +56,8 @@ public class RecommenderApplication
 
 
 
-
-		IMovieRecommender recommended = new PopularMovieRecommender(rating,movies);
+		//PopularMovieRecommender	recommended = new PopularMovieRecommender(movies,rating); 
+		IMovieRecommender recommended = new PopularMovieRecommender(movies,rating);
 		System.out.println("Which type of Recommendation would you like? Popular or Personal.");
 		String recType = reader.next();
 
@@ -65,6 +66,7 @@ public class RecommenderApplication
 		}
 
 		if (recType.equalsIgnoreCase("personal")) {
+			//IMovieRecommender recommended = new PersonalizedRecommender(movies,rating);
 			recommended= new PersonalizedRecomender(movies,rating);
 		} 
 
@@ -87,17 +89,19 @@ public class RecommenderApplication
 
 				if (genreWanted.equals("ALL")) 
 				{
-					Movie[] m=recommended.recommend(userId, numMovies);
-					for(int i=0; i<m.length;i++) {
-						System.out.println(m[i].getName());
+					ArrayList<Movie> m = new ArrayList<Movie>();
+					m=recommended.recommend(userId, numMovies);
+					for(int i=0; i<m.size();i++) {
+						System.out.println(m.get(i).getName());
 					}
 				}
 				else
 				{
-					Movie[] m=recommended.recommend(userId, numMovies);
+					ArrayList<Movie> m = new ArrayList<Movie>();
+					m=recommended.recommend(userId, numMovies);
 					recommended.recommend(userId, numMovies, genreWanted);
-					for(int i=0; i<m.length;i++) {
-						System.out.println(m[i].getName());
+					for(int i=0; i<m.size();i++) {
+						System.out.println(m.get(i).getName());
 					}
 				}
 			}
@@ -130,16 +134,19 @@ public class RecommenderApplication
 				throw new IllegalArgumentException("Invalid ratings path entered.");
 
 			}
-			IMovieRecommender recommended = new PopularRecommender(rating,books);
+			
+
+			PopularRecommender recommended = new PopularRecommender(rating,books);
+			//IMovieRecommender recommended = new PopularRecommender(rating,books);
 			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
 			String recType = reader.next();
 
 			if (recType.equalsIgnoreCase("popular")) {
-
+				
 			}
 
 			if (recType.equalsIgnoreCase("personal")) {
-				recommended= new PersonalizedRecomender(books,rating);
+				PersonalizedRecommender recommended= new PersonalizedRecomender(books,rating);
 			} 
 
 				int userId = 0;
@@ -153,8 +160,21 @@ public class RecommenderApplication
 						return;
 					}
 					System.out.println("Please enter the number of books you want recommended.");
-					int numMovies = reader.nextInt();
+					int numBook = reader.nextInt();
+					
+					
+					ArrayList <Book> b =new ArrayList<Book>();
+					b=recommended.recommend(userId, numBook);
+					
+					for(int i=0; i<b.size();i++) {
+						System.out.println(b.get(i).getName());
+					}
+					
+					
+					
+					
 				}
+				
 			
 			
 		}
