@@ -86,9 +86,9 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 		int j=1;
 		for(int i=0; i< ratings.length;i++) {
 			ArrayList<Rating> userRatings = new ArrayList<Rating>();
-			for(; ratings[i].getUserId() == ratings[j].getUserId() ;j++) {
-				userRatings.add(ratings[j]);
-			}
+			//for(; ratings[i].getUserId() == ratings[j].getUserId() ;j++) {
+				userRatings.add(ratings[i]);
+			//}
 			individualRatings.put(i, userRatings);
 		}
 		return individualRatings;
@@ -167,11 +167,17 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 	 * @return
 	 */
 	public ArrayList<T> recommend (int userId, int n) {
-
+		
+		if (mostSimilarUser.get(userId)==null)
+		{
+			ArrayList<T>  recommended = new ArrayList<T>();
+			return recommended;
+		}
 		int mostSimilar = mostSimilarUser.get(userId);
 
 		if (mostSimilar == -1) {
 			ArrayList<T>  recommended = new ArrayList<T>();
+		
 			return recommended;
 		}
 

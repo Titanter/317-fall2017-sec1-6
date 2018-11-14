@@ -36,7 +36,7 @@ public class PopularRecommender<T extends Item> implements IRecommender <T>
 			ArrayList<T> newType = new ArrayList<T>();
 			
 			for (int i=0;i<type.length;i++) {
-				newType.set(i, type[i]);
+				newType.add( type[i]);
 			}
 
 			for (int i =0; i<newType.size(); i++) {
@@ -116,7 +116,7 @@ public class PopularRecommender<T extends Item> implements IRecommender <T>
 						}
 					}
 					if(notRated == true) {
-						TopArray.set(count, type.get(i));
+						TopArray.add( type.get(i));
 						count++;
 					}
 					if(count == n) {

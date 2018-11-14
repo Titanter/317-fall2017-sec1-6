@@ -166,21 +166,15 @@ public class RecommenderApplication
 				ArrayList <Book> b =new ArrayList<Book>();
 				b=popRecommended.recommend(userId, numBook);
 
-				for(int i=0; i<b.size();i++) {
-					System.out.println(b.get(i).getName());
+				//for(int i=0; i<b.size();i++) {
+				//	System.out.println(b.get(i).getName());
+				//}
+				for (Book s2 : b) 
+				{
+					System.out.println(s2.getName());
 				}
-
-
-
-
 			}
-
-
-
 		}
-
-
 	}
-
 }
 
