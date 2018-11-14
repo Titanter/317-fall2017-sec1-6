@@ -56,19 +56,19 @@ public class RecommenderApplication
 
 
 
-		//PopularMovieRecommender	recommended = new PopularMovieRecommender(movies,rating); 
-		IMovieRecommender recommended = new PopularMovieRecommender(movies,rating);
-		System.out.println("Which type of Recommendation would you like? Popular or Personal.");
-		String recType = reader.next();
+			//PopularMovieRecommender	recommended = new PopularMovieRecommender(movies,rating); 
+			IMovieRecommender recommended = new PopularMovieRecommender(movies,rating);
+			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
+			String recType = reader.next();
 
-		if (recType.equalsIgnoreCase("popular")) {
+			if (recType.equalsIgnoreCase("popular")) {
 
-		}
+			}
 
-		if (recType.equalsIgnoreCase("personal")) {
-			//IMovieRecommender recommended = new PersonalizedRecommender(movies,rating);
-			recommended= new PersonalizedRecomender(movies,rating);
-		} 
+			if (recType.equalsIgnoreCase("personal")) {
+				//IMovieRecommender recommended = new PersonalizedRecommender(movies,rating);
+				recommended= (IMovieRecommender) new PersonalizedRecommender<>(movies,rating);
+			} 
 
 			int userId = 0;
 			while(true) 
@@ -106,7 +106,7 @@ public class RecommenderApplication
 				}
 			}
 		}
-	
+
 		//If its a Book  
 		else if (type.equalsIgnoreCase("book")) {
 
@@ -120,7 +120,7 @@ public class RecommenderApplication
 				// TODO Auto-generated catch block
 				throw new IllegalArgumentException("Invalid book path entered.");
 			}
-			
+
 			System.out.println("Please enter the path to your ratings file.");
 			String ratingsPath = reader.next();
 			Rating [] rating;
@@ -134,53 +134,53 @@ public class RecommenderApplication
 				throw new IllegalArgumentException("Invalid ratings path entered.");
 
 			}
-			
 
-			PopularRecommender recommended = new PopularRecommender(rating,books);
+
+			IRecommender<Book> popRecommended = new PopularRecommender<Book>(rating,books);
 			//IMovieRecommender recommended = new PopularRecommender(rating,books);
 			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
 			String recType = reader.next();
 
 			if (recType.equalsIgnoreCase("popular")) {
-				
+
 			}
 
 			if (recType.equalsIgnoreCase("personal")) {
-				PersonalizedRecommender recommended= new PersonalizedRecomender(books,rating);
+				popRecommended=  new PersonalizedRecommender<>(books,rating);
 			} 
 
-				int userId = 0;
-				while(true) 
-				{
+			int userId = 0;
+			while(true) 
+			{
 
-					System.out.println("Please enter a user ID  or a negative number to quit.");
-					userId = reader.nextInt();
-					if(userId < 0) 
-					{
-						return;
-					}
-					System.out.println("Please enter the number of books you want recommended.");
-					int numBook = reader.nextInt();
-					
-					
-					ArrayList <Book> b =new ArrayList<Book>();
-					b=recommended.recommend(userId, numBook);
-					
-					for(int i=0; i<b.size();i++) {
-						System.out.println(b.get(i).getName());
-					}
-					
-					
-					
-					
+				System.out.println("Please enter a user ID  or a negative number to quit.");
+				userId = reader.nextInt();
+				if(userId < 0) 
+				{
+					return;
 				}
-				
-			
-			
+				System.out.println("Please enter the number of books you want recommended.");
+				int numBook = reader.nextInt();
+
+
+				ArrayList <Book> b =new ArrayList<Book>();
+				b=popRecommended.recommend(userId, numBook);
+
+				for(int i=0; i<b.size();i++) {
+					System.out.println(b.get(i).getName());
+				}
+
+
+
+
+			}
+
+
+
 		}
-		
+
 
 	}
-	
+
 }
 
