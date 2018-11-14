@@ -12,6 +12,7 @@ import recommendation.book.*;
 import recommendation.movies.*;
 import recommendation.fileio.*;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class RecommenderApplication  
@@ -22,12 +23,11 @@ public class RecommenderApplication
 	 */
 	public static void main(String[] args) 
 	{
-		Scanner reader = new Scanner (System.in);
-		System.out.println("Do you want a movie or a book");
-		String type=reader.next();
-		
+		Scanner reader = new Scanner(System.in);
+		System.out.println("Enter if you want a movie or book");
+		String type = reader.next();
 		//If its a movie 
-		if(type.equals("movie")|| type.equals("Movie")) {
+		if(type.equalsIgnoreCase("movie")) {
 
 			// TODO Auto-generated method stub
 
@@ -56,7 +56,8 @@ public class RecommenderApplication
 
 
 
-			IMovieRecommender recommended = new PopularRecommender(rating,movies);
+			//PopularMovieRecommender	recommended = new PopularMovieRecommender(movies,rating); 
+			IMovieRecommender recommended = new PopularMovieRecommender(movies,rating);
 			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
 			String recType = reader.next();
 
@@ -65,14 +66,14 @@ public class RecommenderApplication
 			}
 
 			if (recType.equalsIgnoreCase("personal")) {
-				recommended= new PersonalizedRecomender(movies,rating);
+				//IMovieRecommender recommended = new PersonalizedRecommender(movies,rating);
+				recommended= (IMovieRecommender) new PersonalizedRecommender<>(movies,rating);
 			} 
-
-
 
 			int userId = 0;
 			while(true) 
 			{
+
 				System.out.println("Which genre of movie would you like to watch?");
 				String genreWanted = reader.next();
 
@@ -88,21 +89,24 @@ public class RecommenderApplication
 
 				if (genreWanted.equals("ALL")) 
 				{
-					Movie[] m=recommended.recommend(userId, numMovies);
-					for(int i=0; i<m.length;i++) {
-						System.out.println(m[i].getName());
+					ArrayList<Movie> m = new ArrayList<Movie>();
+					m=recommended.recommend(userId, numMovies);
+					for(int i=0; i<m.size();i++) {
+						System.out.println(m.get(i).getName());
 					}
 				}
 				else
 				{
-					Movie[] m=recommended.recommend(userId, numMovies);
+					ArrayList<Movie> m = new ArrayList<Movie>();
+					m=recommended.recommend(userId, numMovies);
 					recommended.recommend(userId, numMovies, genreWanted);
-					for(int i=0; i<m.length;i++) {
-						System.out.println(m[i].getName());
+					for(int i=0; i<m.size();i++) {
+						System.out.println(m.get(i).getName());
 					}
 				}
 			}
 		}
+
 		//If its a Book  
 		else if (type.equalsIgnoreCase("book")) {
 
@@ -116,7 +120,7 @@ public class RecommenderApplication
 				// TODO Auto-generated catch block
 				throw new IllegalArgumentException("Invalid book path entered.");
 			}
-			
+
 			System.out.println("Please enter the path to your ratings file.");
 			String ratingsPath = reader.next();
 			Rating [] rating;
@@ -128,20 +132,49 @@ public class RecommenderApplication
 			catch (IOException e) {
 				// TODO Auto-generated catch block
 				throw new IllegalArgumentException("Invalid ratings path entered.");
+
 			}
-			
- 
 
 
+			IRecommender<Book> popRecommended = new PopularRecommender<Book>(rating,books);
+			//IMovieRecommender recommended = new PopularRecommender(rating,books);
+			System.out.println("Which type of Recommendation would you like? Popular or Personal.");
+			String recType = reader.next();
+
+			if (recType.equalsIgnoreCase("popular")) {
+
+			}
+
+			if (recType.equalsIgnoreCase("personal")) {
+				popRecommended=  new PersonalizedRecommender<>(books,rating);
+			} 
+
+			int userId = 0;
+			while(true) 
+			{
+
+				System.out.println("Please enter a user ID  or a negative number to quit.");
+				userId = reader.nextInt();
+				if(userId < 0) 
+				{
+					return;
+				}
+				System.out.println("Please enter the number of books you want recommended.");
+				int numBook = reader.nextInt();
 
 
+				ArrayList <Book> b =new ArrayList<Book>();
+				b=popRecommended.recommend(userId, numBook);
+
+				//for(int i=0; i<b.size();i++) {
+				//	System.out.println(b.get(i).getName());
+				//}
+				for (Book s2 : b) 
+				{
+					System.out.println(s2.getName());
+				}
+			}
 		}
-
-
-
-
-
-
 	}
 }
 
