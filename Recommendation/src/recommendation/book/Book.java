@@ -51,7 +51,7 @@ public class Book implements Item {
 		this.isbn=info[5];
 		this.imageUrl=info[22];
 	}
-	
+
 
 	/**
 	 * Implemented from Item
@@ -80,7 +80,7 @@ public class Book implements Item {
 		}
 		return copyAuthor;
 	}
-	
+
 	/**
 	 * 
 	 * @return String of the isbn
@@ -91,5 +91,5 @@ public class Book implements Item {
 	public String getImageUrl() {
 		return this.imageUrl;
 	}
-	
+
 }
