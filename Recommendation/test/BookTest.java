@@ -87,7 +87,8 @@ public class BookTest {
 		for(Rating a : Ratings) {
 			System.out.println(a.getUserId());
 		}
-	 
+		
+		
 		
 
 	}

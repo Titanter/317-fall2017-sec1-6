@@ -21,6 +21,7 @@ public class Book implements Item {
 	private String name;
 	private String [] authors;
 	private String isbn;
+	private String imageUrl;
 
 	/**
 	 * This constructor takes a line from the given book file and assigns
@@ -48,7 +49,9 @@ public class Book implements Item {
 		}
 
 		this.isbn=info[5];
+		this.imageUrl=info[22];
 	}
+	
 
 	/**
 	 * Implemented from Item
@@ -85,4 +88,8 @@ public class Book implements Item {
 	public String getIsbn() {
 		return this.isbn;
 	}
+	public String getImageUrl() {
+		return this.imageUrl;
+	}
+	
 }
