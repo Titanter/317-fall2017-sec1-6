@@ -95,7 +95,7 @@ public class BookTest {
 		
 		Book[] booksToSave = new Book[] {BookTest1,BookTest2,BookTest3,BookTest4};
 		try {
-			ItemSave.saveToFile(booksToSave,"books2.csv", "bookid,bookname,authors,isbn");
+			ItemSave.saveToFile(booksToSave,"books2.csv", "bookid,bookname,authors,isbn,imageurl");
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
