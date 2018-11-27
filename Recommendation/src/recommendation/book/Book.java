@@ -1,6 +1,7 @@
 
 package recommendation.book;
 import recommendation.interfaces.Item;
+import recommendation.interfaces.Saveable;
 
 
 
@@ -9,7 +10,7 @@ import recommendation.interfaces.Item;
  *
  */
 
-public class Book implements Item {
+public class Book implements Item, Saveable {
 	/**
 	 * @param id the id of the specific book given
 	 * @param name the title of the book 
@@ -22,7 +23,7 @@ public class Book implements Item {
 	private String [] authors;
 	private String isbn;
 	private String imageUrl;
-
+	
 	/**
 	 * This constructor takes a line from the given book file and assigns
 	 * the important info into arrays and the feilds
@@ -50,6 +51,11 @@ public class Book implements Item {
 
 		this.isbn=info[5];
 		this.imageUrl=info[22];
+		/**
+		 * Add if array size is 4 then set attributes
+		 * due to ItemSave Class
+		 * also change first if != 4 then also throw exception
+		 */
 	}
 
 
@@ -91,5 +97,26 @@ public class Book implements Item {
 	public String getImageUrl() {
 		return this.imageUrl;
 	}
+	 /**
+	   * @return data to save
+	   */
+	/**
+	 * 
+	private int id;
+	private String name;
+	private String [] authors;
+	private String isbn;
+	 */
+	  public String toRawString() {
+		  StringBuilder s = new StringBuilder (((Integer)(this.id)).toString());
+		  s.append(",");
+		  s.append(this.name);
+		  s.append(",");
+		  for( String s2  : this.authors) {
+			  s.append(s2+",");
+		  }
+		  s.append(this.isbn);
+		  return s.toString();
+	  }
 
 }

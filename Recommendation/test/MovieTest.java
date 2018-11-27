@@ -5,6 +5,9 @@
 import recommendation.movies.Movie;
 import recommendation.interfaces.Item;
 
+import java.io.IOException;
+
+import recommendation.fileio.*;
 public class MovieTest {
 	/**
 	 * 
@@ -28,6 +31,14 @@ public class MovieTest {
 		//System.out.println(test4.getYear());
 		
 		
+		System.out.println(test1.toRawString());
+		Movie[] moviesToSave = new Movie[] {test1,test2,test3,test4};
+		try {
+			ItemSave.saveToFile(moviesToSave,"movies2.csv", "movieid,titles,genres");
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 		if (test2.getName().equals("Toy Story")) {
 			System.out.println("Name: Pass");
@@ -93,6 +104,7 @@ public class MovieTest {
 		System.out.println("This next line is supposed to crash the constructor");
 		String constructorCrash = ("42 The Best Movie Ever (2018),Comedy|Action|Adventure");
 		Movie testFail = new Movie (constructorCrash);
+		
 		
 	}
 	

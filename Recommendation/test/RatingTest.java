@@ -4,6 +4,10 @@ public class RatingTest{
   public static void main(String[] args){
 		Rating test = new Rating("5,7492,9.5");
     
+		Rating test2 = new Rating("5,7492,9.5");
+	    String s = test2.toRawString();
+		System.out.println(s);
+		
     System.out.println("the userId is: " + test.getUserId());
     if (test.getUserId() == 5){
       System.out.println("Test Passed");
