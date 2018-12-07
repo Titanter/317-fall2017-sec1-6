@@ -5,20 +5,33 @@ import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+
+import java.io.IOException;
+
 import javafx.application.*;
 import javafx.collections.*;
 import javafx.event.*;
 import javafx.stage.*;
+import recommendation.fileio.*;
+import recommendation.movies.*;
+import recommendation.book.*;
 /**
  * @author Alex Bellerive
  *
  */
-public class Recommender extends  Application   {
+public class Recommender extends  Application  {
 
+	private static RadioButton optionM = new RadioButton("Movie");
+	private static RadioButton optionB = new RadioButton("Book");	
+	private static TextField pathM = new TextField();
+	private static TextField pathR = new TextField();
+	private static Movie [] movies;
+	private static Rating [] ratings;
 	@Override 
 	public void start (Stage stage) {
+				
 		Group root= new Group();
-		Scene scene = new Scene(root,850,500);
+		Scene scene = new Scene(root,850,550);
 		scene.setFill(Color.GAINSBORO);
 		stage.setTitle("Recommender Application");
 		HBox horizontal= new HBox();
@@ -37,14 +50,16 @@ public class Recommender extends  Application   {
 	/**
 	 * @param args
 	 */
-	public static void main(String[] args) {
+	public static void main(String[] args) {		
 		Application.launch(args);
 	}
 
 	public static void radioBtnSetup(HBox horizontal) {
 		// Creating Buttons
-		RadioButton optionM = new RadioButton("Movie");
-		RadioButton optionB = new RadioButton("Book");			
+		
+
+			
+
 		// Adding it to the HBox
 		horizontal.getChildren().addAll(optionM,optionB);
 		//Adding it to the same group
@@ -64,11 +79,54 @@ public class Recommender extends  Application   {
 		HBox pathArea= new HBox();
 		pathArea.setLayoutY(25);
 		Label pathIndicatorM= new Label("Enter the path for movies or books here \t");
-		TextField pathM=new TextField();
+		
+		//pathM.getText()
+		
+		pathM.setOnAction(new EventHandler<ActionEvent>() {
+			@Override
+			public void handle(ActionEvent e) {
+				
+				System.out.println("TThis is just a test this will print in the console " +pathM.getText());
+			}
+			
+		}
+		
+		
+		);
 		Label pathIndicatorR= new Label("   Enter the path for rating here \t");
-		TextField pathR=new TextField();
+		
+		pathR.setOnAction(new EventHandler<ActionEvent>() {
+			public void handle(ActionEvent e) {
+				System.out.println("This is just a test this will print in the console " +pathR.getText());
+			}
+			
+		}
+		);
 		Button load = new Button("Load");
+		load.setOnAction(new EventHandler<ActionEvent>() {
+			@Override
+			
+			public void handle(ActionEvent e) {
+			
+				if(optionM.isSelected())
+				{
+					
+					try {
+						movies=MovieLensFileReader.loadMovies(pathM.getText());
+						ratings=MovieLensFileReader.loadRatings(pathR.getText());
+					} catch (IOException e1) {
+						System.out.println("Invalid Path.");
+					}
+				}
+				
+			}
+			
+		}
+		
+		
+		);
 		Button save = new Button("Save");
+		
 		pathArea.getChildren().addAll(pathIndicatorM,pathM,pathIndicatorR,pathR,load,save);
 		root.getChildren().add(pathArea);
 	}
@@ -130,4 +188,6 @@ public class Recommender extends  Application   {
 		root.getChildren().addAll(titleForRating,input);
 	
 	}
+	
+	 
 }
