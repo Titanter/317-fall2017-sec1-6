@@ -15,6 +15,7 @@ import javafx.stage.*;
 import recommendation.fileio.*;
 import recommendation.movies.*;
 import recommendation.book.*;
+
 /**
  * @author Alex Bellerive
  *
@@ -26,24 +27,33 @@ public class Recommender extends  Application  {
 	private static TextField pathM = new TextField();
 	private static TextField pathR = new TextField();
 	private static Movie [] movies;
+	private static Book [] book;
 	private static Rating [] ratings;
 	private static Book [] books;
+	private static ComboBox<String> selectionList = new ComboBox<String>();
 	@Override 
 	public void start (Stage stage) {
-				
+		selectionList.setMaxWidth(150);		
 		Group root= new Group();
 		Scene scene = new Scene(root,850,550);
 		scene.setFill(Color.GAINSBORO);
 		stage.setTitle("Recommender Application");
 		HBox horizontal= new HBox();
 		VBox v= new VBox();
+		Label resultBox =new Label("Your results will be displayed here");
 		
 		optionSetup(root,horizontal,v);
 		radioBtnSetup(horizontal);
 		pathSetup(root);
 		ratingSetup(root);
 		typeOfRatingSetup(root);
-
+		
+		resultBox.setLayoutY(150);
+		resultBox.setMinHeight(350);
+		resultBox.setMinWidth(850);
+		
+		root.getChildren().add(resultBox);
+		
 		stage.setScene(scene);
 		stage.show();
 	}
@@ -80,14 +90,21 @@ public class Recommender extends  Application  {
 		HBox pathArea= new HBox();
 		pathArea.setLayoutY(25);
 		Label pathIndicatorM= new Label("Enter the path for movies or books here \t");
-		
-		//pathM.getText()
+		TextField pathM=new TextField();
+
 		
 		pathM.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
-			public void handle(ActionEvent e) {
+			public void handle(ActionEvent e)  {
+				try {
+					Movie [] movies=MovieLensFileReader.loadMovies(pathM.getText());
+					System.out.println(pathM.getText());
+				} 
+				catch (IOException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
 				
-				System.out.println("TThis is just a test this will print in the console " +pathM.getText());
 			}
 			
 		}
@@ -110,14 +127,26 @@ public class Recommender extends  Application  {
 			public void handle(ActionEvent e) {
 			
 				if(optionM.isSelected())
-				{
-					
+				{				
 					try {
 						movies=MovieLensFileReader.loadMovies(pathM.getText());
-						ratings=MovieLensFileReader.loadRatings(pathR.getText());
+						ratings=MovieLensFileReader.loadRatings(pathR.getText());						
 					} catch (IOException e1) {
 						System.out.println("Invalid Path.");
 					}
+					
+					ObservableList<String> names = FXCollections.observableArrayList();
+					names.clear();
+					for (Movie m : movies) {
+					
+					names.add(m.getName());
+					}
+				
+					
+						selectionList.getItems().addAll(names);
+						System.out.println(selectionList);
+					
+					//selectionList.getValue();
 				}
 				else if (optionB.isSelected())
 				{
@@ -128,13 +157,24 @@ public class Recommender extends  Application  {
 					} catch (IOException e2) {
 						System.out.println("Invalid Path");
 					}
-				}
+					
+					ObservableList<String> names = FXCollections.observableArrayList();
+					
+					for (Book b : books) {
+					
+					names.add(b.getName());
+					}
 				
-			}
-			
+					
+						selectionList.getItems().addAll(names);
+						System.out.println(selectionList);
+				}				
+			}	
 		}
 		
-		
+		//D:\recommendapp\317-fall2017-sec1-6\Recommendation\datafiles\sorted\movies.csv
+		//D:\recommendapp\317-fall2017-sec1-6\Recommendation\datafiles\books\books.csv
+		//..\\..\\317-fall2017-sec1-6\\Recommendation\\datafiles\\books\\books.csv
 		);
 		Button save = new Button("Save");
 		save.setOnAction(new EventHandler<ActionEvent>() {
@@ -180,7 +220,8 @@ public class Recommender extends  Application  {
 		Label useridPrompt = new Label ("Enter your user id \t");
 		ratingSection.setLayoutY(75);
 		TextField userId= new TextField();
-		ComboBox <String> selectionList = new ComboBox <String>();
+		
+				
 		//Creating the buttons
 		RadioButton ratingOne = new RadioButton("1");
 		RadioButton ratingTwo = new RadioButton("2");
