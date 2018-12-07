@@ -21,7 +21,7 @@ public class Rating implements Saveable {
   public Rating(String data){
     String[] fields = data.split(",");
     if( fields.length < 0 || fields.length > 4 || fields.length == 1 || fields.length == 2){
-      throw new IllegalArgumentException("There are too many commas"); 
+      throw new IllegalArgumentException("There is not the correct amount of fields."); 
     }
     this.data=data;
     this.userId = Integer.parseInt(fields[0]);
