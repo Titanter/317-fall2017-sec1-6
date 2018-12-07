@@ -5,10 +5,17 @@ import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+
+import java.io.IOException;
+
 import javafx.application.*;
 import javafx.collections.*;
 import javafx.event.*;
 import javafx.stage.*;
+import recommendation.fileio.*;
+import recommendation.movies.*;
+import recommendation.book.*;
+
 /**
  * @author Alex Bellerive
  *
@@ -66,13 +73,19 @@ public class Recommender extends  Application  {
 		pathArea.setLayoutY(25);
 		Label pathIndicatorM= new Label("Enter the path for movies or books here \t");
 		TextField pathM=new TextField();
-		//pathM.getText()
 		
 		pathM.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
-			public void handle(ActionEvent e) {
+			public void handle(ActionEvent e)  {
+				try {
+					Movie [] movies=MovieLensFileReader.loadMovies(pathM.getText());
+					System.out.println(pathM.getText());
+				} 
+				catch (IOException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
 				
-				System.out.println("TThis is just a test this will print in the console " +pathM.getText());
 			}
 			
 		}
@@ -105,6 +118,7 @@ public class Recommender extends  Application  {
 		Label useridPrompt = new Label ("Enter your user id \t");
 		ratingSection.setLayoutY(75);
 		TextField userId= new TextField();
+
 		ComboBox <String> selectionList = new ComboBox <String>();
 		//Creating the buttons
 		RadioButton ratingOne = new RadioButton("1");
