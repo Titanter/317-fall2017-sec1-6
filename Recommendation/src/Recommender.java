@@ -44,7 +44,7 @@ public class Recommender extends  Application   {
 	public static void radioBtnSetup(HBox horizontal) {
 		// Creating Buttons
 		RadioButton optionM = new RadioButton("Movie");
-		RadioButton optionB = new RadioButton("Book");
+		RadioButton optionB = new RadioButton("Book");			
 		// Adding it to the HBox
 		horizontal.getChildren().addAll(optionM,optionB);
 		//Adding it to the same group
