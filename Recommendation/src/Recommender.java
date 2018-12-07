@@ -13,12 +13,12 @@ import javafx.stage.*;
  * @author Alex Bellerive
  *
  */
-public class Recommender extends  Application   {
+public class Recommender extends  Application  {
 
 	@Override 
 	public void start (Stage stage) {
 		Group root= new Group();
-		Scene scene = new Scene(root,850,500);
+		Scene scene = new Scene(root,850,550);
 		scene.setFill(Color.GAINSBORO);
 		stage.setTitle("Recommender Application");
 		HBox horizontal= new HBox();
@@ -45,6 +45,7 @@ public class Recommender extends  Application   {
 		// Creating Buttons
 		RadioButton optionM = new RadioButton("Movie");
 		RadioButton optionB = new RadioButton("Book");
+		
 		// Adding it to the HBox
 		horizontal.getChildren().addAll(optionM,optionB);
 		//Adding it to the same group
@@ -65,8 +66,28 @@ public class Recommender extends  Application   {
 		pathArea.setLayoutY(25);
 		Label pathIndicatorM= new Label("Enter the path for movies or books here \t");
 		TextField pathM=new TextField();
+		//pathM.getText()
+		
+		pathM.setOnAction(new EventHandler<ActionEvent>() {
+			@Override
+			public void handle(ActionEvent e) {
+				
+				System.out.println("TThis is just a test this will print in the console " +pathM.getText());
+			}
+			
+		}
+		
+		
+		);
 		Label pathIndicatorR= new Label("   Enter the path for rating here \t");
 		TextField pathR=new TextField();
+		pathR.setOnAction(new EventHandler<ActionEvent>() {
+			public void handle(ActionEvent e) {
+				System.out.println("This is just a test this will print in the console " +pathR.getText());
+			}
+			
+		}
+		);
 		Button load = new Button("Load");
 		Button save = new Button("Save");
 		pathArea.getChildren().addAll(pathIndicatorM,pathM,pathIndicatorR,pathR,load,save);
@@ -130,4 +151,6 @@ public class Recommender extends  Application   {
 		root.getChildren().addAll(titleForRating,input);
 	
 	}
+	
+	 
 }
