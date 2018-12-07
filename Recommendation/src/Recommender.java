@@ -22,21 +22,36 @@ import recommendation.book.*;
  */
 public class Recommender extends  Application  {
 
+	private static RadioButton optionM = new RadioButton("Movie");
+	private static RadioButton optionB = new RadioButton("Book");	
+	private static TextField pathM = new TextField();
+	private static TextField pathR = new TextField();
+	private static Movie [] movies;
+	private static Book [] book;
+	private static Rating [] ratings;
 	@Override 
 	public void start (Stage stage) {
+				
 		Group root= new Group();
 		Scene scene = new Scene(root,850,550);
 		scene.setFill(Color.GAINSBORO);
 		stage.setTitle("Recommender Application");
 		HBox horizontal= new HBox();
 		VBox v= new VBox();
+		Label resultBox =new Label("Your results will be displayed here");
 		
 		optionSetup(root,horizontal,v);
 		radioBtnSetup(horizontal);
 		pathSetup(root);
 		ratingSetup(root);
 		typeOfRatingSetup(root);
-
+		
+		resultBox.setLayoutY(150);
+		resultBox.setMinHeight(350);
+		resultBox.setMinWidth(850);
+		
+		root.getChildren().add(resultBox);
+		
 		stage.setScene(scene);
 		stage.show();
 	}
@@ -44,15 +59,16 @@ public class Recommender extends  Application  {
 	/**
 	 * @param args
 	 */
-	public static void main(String[] args) {
+	public static void main(String[] args) {		
 		Application.launch(args);
 	}
 
 	public static void radioBtnSetup(HBox horizontal) {
 		// Creating Buttons
-		RadioButton optionM = new RadioButton("Movie");
-		RadioButton optionB = new RadioButton("Book");
 		
+
+			
+
 		// Adding it to the HBox
 		horizontal.getChildren().addAll(optionM,optionB);
 		//Adding it to the same group
@@ -73,6 +89,7 @@ public class Recommender extends  Application  {
 		pathArea.setLayoutY(25);
 		Label pathIndicatorM= new Label("Enter the path for movies or books here \t");
 		TextField pathM=new TextField();
+
 		
 		pathM.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
@@ -93,7 +110,7 @@ public class Recommender extends  Application  {
 		
 		);
 		Label pathIndicatorR= new Label("   Enter the path for rating here \t");
-		TextField pathR=new TextField();
+		
 		pathR.setOnAction(new EventHandler<ActionEvent>() {
 			public void handle(ActionEvent e) {
 				System.out.println("This is just a test this will print in the console " +pathR.getText());
@@ -102,7 +119,31 @@ public class Recommender extends  Application  {
 		}
 		);
 		Button load = new Button("Load");
+		load.setOnAction(new EventHandler<ActionEvent>() {
+			@Override
+			
+			public void handle(ActionEvent e) {
+			
+				if(optionM.isSelected())
+				{
+					
+					try {
+						movies=MovieLensFileReader.loadMovies(pathM.getText());
+						ratings=MovieLensFileReader.loadRatings(pathR.getText());
+					} catch (IOException e1) {
+						System.out.println("Invalid Path.");
+					}
+				}
+
+				
+			}
+			
+		}
+		
+		
+		);
 		Button save = new Button("Save");
+		
 		pathArea.getChildren().addAll(pathIndicatorM,pathM,pathIndicatorR,pathR,load,save);
 		root.getChildren().add(pathArea);
 	}
@@ -118,8 +159,13 @@ public class Recommender extends  Application  {
 		Label useridPrompt = new Label ("Enter your user id \t");
 		ratingSection.setLayoutY(75);
 		TextField userId= new TextField();
-
-		ComboBox <String> selectionList = new ComboBox <String>();
+		ObservableList<String> names = FXCollections.observableArrayList(
+				"Julia", "Ian", "Sue", "Matthew", "Hannah", "Stephan", "Denise");
+				ComboBox<String> selectionList = new ComboBox<String>(names);
+		//ComboBox <String> selectionList = new ComboBox <String>();
+		
+		
+		
 		//Creating the buttons
 		RadioButton ratingOne = new RadioButton("1");
 		RadioButton ratingTwo = new RadioButton("2");

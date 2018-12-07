@@ -1,5 +1,8 @@
 package recommendation.movies;
-public class Rating {
+
+import recommendation.interfaces.Saveable;
+
+public class Rating implements Saveable {
  /**
   * @param userId The users ID
   * @param movieId The movies ID
@@ -8,7 +11,7 @@ public class Rating {
   private int userId;
   private int movieId;
   private double rating;
-  
+  private String data;
    /*
     * @param userId
     * @param movieId
@@ -20,6 +23,7 @@ public class Rating {
     if( fields.length < 0 || fields.length > 4 || fields.length == 1 || fields.length == 2){
       throw new IllegalArgumentException("There are too many commas"); 
     }
+    this.data=data;
     this.userId = Integer.parseInt(fields[0]);
     this.movieId = Integer.parseInt(fields[1]);
     this.rating = Double.parseDouble(fields[2]);
@@ -27,6 +31,15 @@ public class Rating {
     if (rating > 10 || rating < 0 ){
       throw new IllegalArgumentException ("rating must be within 0 and 10");
     }
+    
+  }
+  
+  /**
+   * @return data to save
+   */
+  public String toRawString() {
+	  String s = this.data;
+	  return s;
   }
 
    /*
