@@ -29,6 +29,7 @@ public class Recommender extends  Application  {
 	private static Movie [] movies;
 	private static Book [] book;
 	private static Rating [] ratings;
+	
 	@Override 
 	public void start (Stage stage) {
 				
@@ -46,11 +47,10 @@ public class Recommender extends  Application  {
 		ratingSetup(root);
 		typeOfRatingSetup(root);
 		
-		resultBox.setLayoutY(150);
-		resultBox.setMinHeight(350);
-		resultBox.setMinWidth(850);
 		
-		root.getChildren().add(resultBox);
+		
+		
+		
 		
 		stage.setScene(scene);
 		stage.show();
@@ -206,9 +206,24 @@ public class Recommender extends  Application  {
 		TextField inputGenre= new TextField();
 		inputGenre.setLayoutX(50);
 		Button recommendBtn = new Button("Recommend!");
-			
+		
+		Label resultBox =new Label("Your Recommendation will be displayed here");
+		resultBox.setLayoutY(150);
+		resultBox.setMinHeight(350);
+		resultBox.setMinWidth(850);
+		
+		recommendBtn.setOnAction(new EventHandler<ActionEvent>() {
+			@Override
+		
+			public void handle(ActionEvent e) {
+					
+			}
+		}
+		);
+		
+		
 		input.getChildren().addAll(personal,popular,genre,inputGenre,recommendBtn);
-		root.getChildren().addAll(titleForRating,input);
+		root.getChildren().addAll(titleForRating,input,resultBox);
 	
 	}
 	
