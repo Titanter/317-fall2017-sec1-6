@@ -265,10 +265,11 @@ public class Recommender extends  Application  {
 								selectedBookId = books[i].getId();
 							}
 						}
-						ratings=java.util.Arrays.copyOf( ratings, ratings.length+1);
+						
 						ratings[ratings.length-1] = new recommendation.movies.Rating(userId.getText()+","+selectedBookId+","
 						+((RadioButton)ratingsGroup.getSelectedToggle()).getText());
-						ItemSave.saveToFile(ratings, pathR.getText(), "user_id,book_id,rating");
+						
+						ItemSave.saveToFile(ratings, pathR.getText(), "userid,bookid,rating");
 					} catch (IOException e1) {
 						System.out.println("Invalid Path.");
 					}

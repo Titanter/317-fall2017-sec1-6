@@ -20,10 +20,12 @@ public class ItemSave
 	{
 		StringBuilder sb = new StringBuilder();
 		sb.append(header + "\n");
+		
 		for(T t : objects)
 		{
 			sb.append(t.toRawString() + "\n");
-		}		
+		}
+	
 		Files.write(Paths.get(file),sb.toString().getBytes());		
 	}
 }
