@@ -27,6 +27,7 @@ public class Recommender extends  Application  {
 	private static TextField pathR = new TextField();
 	private static Movie [] movies;
 	private static Rating [] ratings;
+	private static Book [] books;
 	@Override 
 	public void start (Stage stage) {
 				
@@ -118,6 +119,16 @@ public class Recommender extends  Application  {
 						System.out.println("Invalid Path.");
 					}
 				}
+				else if (optionB.isSelected())
+				{
+					try {
+						books=GoodReadsFileReader.loadBooks(pathM.getText());
+						ratings=GoodReadsFileReader.loadRatings(pathR.getText());
+						
+					} catch (IOException e2) {
+						System.out.println("Invalid Path");
+					}
+				}
 				
 			}
 			
@@ -126,7 +137,34 @@ public class Recommender extends  Application  {
 		
 		);
 		Button save = new Button("Save");
-		
+		save.setOnAction(new EventHandler<ActionEvent>() {
+			@Override
+			public void handle(ActionEvent e) {
+				if(optionM.isSelected())
+				{
+					
+					try {
+						ItemSave.saveToFile(movies, pathM.getText(), "movieId,title,genres");
+						ItemSave.saveToFile(ratings, pathR.getText(), "userId,movieId,rating");
+					} catch (IOException e1) {
+						System.out.println("Invalid Path.");
+					}
+				}
+				if(optionB.isSelected())
+				{
+					
+					try {
+						ItemSave.saveToFile(books, pathM.getText(), "bookid,bookname,authors,isbn,imageurl");
+						ItemSave.saveToFile(ratings, pathR.getText(), "user_id,book_id,rating");
+					} catch (IOException e1) {
+						System.out.println("Invalid Path.");
+					}
+				}
+				
+			}
+			
+		}
+		);
 		pathArea.getChildren().addAll(pathIndicatorM,pathM,pathIndicatorR,pathR,load,save);
 		root.getChildren().add(pathArea);
 	}
