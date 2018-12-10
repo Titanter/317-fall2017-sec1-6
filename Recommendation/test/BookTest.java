@@ -4,6 +4,7 @@
 import java.io.IOException;
 
 import recommendation.book.Book;
+import recommendation.movies.Movie;
 import recommendation.movies.Rating;
 import recommendation.fileio.*;
 /**
@@ -87,8 +88,18 @@ public class BookTest {
 		for(Rating a : Ratings) {
 			System.out.println(a.getUserId());
 		}
-
-
+		
+		//String bookRawTest = 
+		String s = BookTest1.toRawString();
+		System.out.println(s);
+		
+		Book[] booksToSave = new Book[] {BookTest1,BookTest2,BookTest3,BookTest4};
+		try {
+			ItemSave.saveToFile(booksToSave,"books2.csv", "bookid,bookname,authors,isbn,imageurl");
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 
 
 	}
