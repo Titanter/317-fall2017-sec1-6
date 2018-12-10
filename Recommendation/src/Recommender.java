@@ -3,19 +3,24 @@
  */
 import javafx.scene.*;
 import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import java.io.IOException;
+import java.util.ArrayList;
+
 import javafx.application.*;
 import javafx.collections.*;
 import javafx.event.*;
 import javafx.stage.*;
 import recommendation.fileio.*;
+import recommendation.interfaces.PersonalizedRecommender;
+import recommendation.interfaces.PopularRecommender;
 import recommendation.movies.*;
 import recommendation.book.*;
 
 /**
- * @author Alex Bellerive
+ * @author Alex Bellerive, Tian-Su Zhong
  *
  */
 public class Recommender extends  Application  {
@@ -25,11 +30,14 @@ public class Recommender extends  Application  {
 	private static TextField pathM = new TextField();
 	private static TextField pathR = new TextField();
 	private static Movie [] movies;
-	//private static Book [] book;
-	private static Rating [] ratings;
 	private static Book [] books;
+	private static Rating [] ratings;
+	private static Movie [] savedMovies;
+	private static Book [] savedBooks;
+	private static Rating [] savedRatings;
 	private static ComboBox<String> selectionList = new ComboBox<String>();
-	private static TextField userId = new TextField();
+	private static TextField userIdText = new TextField();
+	private static int userId;
 	private static int selectedMovieId;
 	private static int selectedBookId;
 
@@ -42,7 +50,6 @@ public class Recommender extends  Application  {
 		stage.setTitle("Recommender Application");
 		HBox horizontal= new HBox();
 		VBox v= new VBox();
-		Label resultBox =new Label("Your results will be displayed here");
 
 		optionSetup(root,horizontal,v);
 		radioBtnSetup(horizontal);
@@ -82,15 +89,19 @@ public class Recommender extends  Application  {
 		HBox pathArea= new HBox();
 		pathArea.setLayoutY(25);
 		Label pathIndicatorM= new Label("Enter the path for movies or books here \t");
-		TextField pathM=new TextField();
 
 
 		pathM.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
 			public void handle(ActionEvent e)  {
 				try {
-					Movie [] movies=MovieLensFileReader.loadMovies(pathM.getText());
-					System.out.println(pathM.getText());
+					if(optionM.isSelected()) {
+						movies =MovieLensFileReader.loadMovies(pathM.getText());
+						System.out.println(pathM.getText());
+					}else if (optionB.isSelected()) {
+						books =GoodReadsFileReader.loadBooks(pathM.getText());
+						System.out.println(pathM.getText());
+					}
 				} 
 				catch (IOException e1) {
 					// TODO Auto-generated catch block
@@ -107,7 +118,19 @@ public class Recommender extends  Application  {
 
 		pathR.setOnAction(new EventHandler<ActionEvent>() {
 			public void handle(ActionEvent e) {
-				System.out.println("This is just a test this will print in the console " +pathR.getText());
+				try {
+					if(optionM.isSelected()) {
+						ratings =MovieLensFileReader.loadRatings(pathR.getText());
+						System.out.println(pathR.getText());
+					}else if (optionB.isSelected()) {
+						ratings =GoodReadsFileReader.loadRatings(pathR.getText());
+						System.out.println(pathR.getText());
+					}
+				} 
+				catch (IOException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
 			}
 
 		}
@@ -121,15 +144,15 @@ public class Recommender extends  Application  {
 				if(optionM.isSelected())
 				{				
 					try {
-						movies=MovieLensFileReader.loadMovies(pathM.getText());
-						ratings=MovieLensFileReader.loadRatings(pathR.getText());						
+						savedMovies=MovieLensFileReader.loadMovies(pathM.getText());
+						savedRatings=MovieLensFileReader.loadRatings(pathR.getText());						
 					} catch (IOException e1) {
 						System.out.println("Invalid Path.");
 					}
 
 					ObservableList<String> names = FXCollections.observableArrayList();
 					names.clear();
-					for (Movie m : movies) {
+					for (Movie m : savedMovies) {
 
 						names.add(m.getName());
 					}
@@ -143,8 +166,8 @@ public class Recommender extends  Application  {
 				else if (optionB.isSelected())
 				{
 					try {
-						books=GoodReadsFileReader.loadBooks(pathM.getText());
-						ratings=GoodReadsFileReader.loadRatings(pathR.getText());
+						savedBooks=GoodReadsFileReader.loadBooks(pathM.getText());
+						savedRatings=GoodReadsFileReader.loadRatings(pathR.getText());
 
 					} catch (IOException e2) {
 						System.out.println("Invalid Path");
@@ -152,7 +175,7 @@ public class Recommender extends  Application  {
 
 					ObservableList<String> names = FXCollections.observableArrayList();
 
-					for (Book b : books) {
+					for (Book b : savedBooks) {
 
 						names.add(b.getName());
 					}
@@ -176,8 +199,8 @@ public class Recommender extends  Application  {
 				{
 
 					try {
-						ItemSave.saveToFile(movies, pathM.getText(), "movieId,title,genres");
-						ItemSave.saveToFile(ratings, pathR.getText(), "userId,movieId,rating");
+						ItemSave.saveToFile(savedMovies, pathM.getText(), "movieId,title,genres");
+						ItemSave.saveToFile(savedRatings, pathR.getText(), "userId,movieId,rating");
 					} catch (IOException e1) {
 						System.out.println("Invalid Path.");
 					}
@@ -186,8 +209,8 @@ public class Recommender extends  Application  {
 				{
 
 					try {
-						ItemSave.saveToFile(books, pathM.getText(), "bookid,bookname,authors,isbn,imageurl");
-						ItemSave.saveToFile(ratings, pathR.getText(), "user_id,book_id,rating");
+						ItemSave.saveToFile(savedBooks, pathM.getText(), "bookid,bookname,authors,isbn,imageurl");
+						ItemSave.saveToFile(savedRatings, pathR.getText(), "user_id,book_id,rating");
 					} catch (IOException e1) {
 						System.out.println("Invalid Path.");
 					}
@@ -227,6 +250,14 @@ public class Recommender extends  Application  {
 		ratingThree.setToggleGroup(ratingsGroup);
 		ratingFour.setToggleGroup(ratingsGroup);
 		ratingFive.setToggleGroup(ratingsGroup);
+		
+		userIdText.setOnAction(new EventHandler<ActionEvent>() {
+			@Override
+			public void handle(ActionEvent e) {
+				userId = Integer.parseInt(userIdText.getText());
+			}
+			
+		});
 
 		Button addRating =new Button("Add Rating");
 	
@@ -246,7 +277,7 @@ public class Recommender extends  Application  {
 							}
 						}
 
-						ratings[ratings.length-1] = new recommendation.movies.Rating(userId.getText()+","+selectedMovieId+ ","+
+						ratings[ratings.length-1] = new recommendation.movies.Rating(userIdText.getText()+","+selectedMovieId+ ","+
 								((RadioButton)ratingsGroup.getSelectedToggle()).getText());
 						ItemSave.saveToFile(ratings, pathR.getText(), "userId,movieId,rating");
 					} catch (IOException e1) {
@@ -266,7 +297,7 @@ public class Recommender extends  Application  {
 							}
 						}
 						
-						ratings[ratings.length-1] = new recommendation.movies.Rating(userId.getText()+","+selectedBookId+","
+						ratings[ratings.length-1] = new recommendation.movies.Rating(userIdText.getText()+","+selectedBookId+","
 						+((RadioButton)ratingsGroup.getSelectedToggle()).getText());
 						
 						ItemSave.saveToFile(ratings, pathR.getText(), "userid,bookid,rating");
@@ -283,7 +314,7 @@ public class Recommender extends  Application  {
 
 
 
-		ratingSection.getChildren().addAll(useridPrompt,userId,selectionList,
+		ratingSection.getChildren().addAll(useridPrompt,userIdText,selectionList,
 				ratingOne,ratingTwo,ratingThree,ratingFour,ratingFive,addRating);
 		root.getChildren().addAll(ratingTitle,ratingSection);
 	}
@@ -316,7 +347,60 @@ public class Recommender extends  Application  {
 		recommendBtn.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
 
-			public void handle(ActionEvent e) {
+			public void handle(ActionEvent e) {		
+
+				String message = "";
+				
+				if(optionM.isSelected()) {
+					if(personal.isSelected()) {
+						
+						PersonalizedRecommender<Movie> perso = new PersonalizedRecommender<Movie>(movies, ratings);
+						ArrayList<Movie> array = perso.recommend(userId, 10);
+						
+						for (Movie movie : array) {
+							String temp = movie.toString();
+							message += temp + "\n";
+						}
+						
+					}else if (popular.isSelected()) {
+						PopularRecommender<Movie> popu = new PopularRecommender<Movie>(ratings, movies);
+						ArrayList<Movie> array = popu.recommend(userId, 10);
+						
+						for (Movie movie : array) {
+							String temp = movie.toString();
+							message += temp + "\n";
+						}
+					}
+					
+				} else if(optionB.isSelected()) {
+					
+					if(personal.isSelected()) {
+						
+						PersonalizedRecommender<Book> perso = new PersonalizedRecommender<Book>(books, ratings);
+						ArrayList<Book> array = perso.recommend(userId, 10);
+						
+						for (Book book : array) {
+							String temp = book.toString();
+							message += temp + "\n";
+						}
+						
+					}else if (popular.isSelected()) {
+						PopularRecommender<Book> popu = new PopularRecommender<Book>(ratings, books);
+						ArrayList<Book> array = popu.recommend(userId, 10);
+						
+						for (Book book : array) {
+							String temp = book.toString();
+							message += temp + "\n";
+						}
+					}
+				}
+				
+				Alert alert = new Alert(AlertType.INFORMATION);
+				alert.setTitle("Results");
+				alert.setHeaderText(null);
+				alert.setContentText(message);
+
+				alert.showAndWait();
 
 			}
 		}
