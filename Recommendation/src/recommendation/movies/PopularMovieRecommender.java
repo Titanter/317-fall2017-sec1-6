@@ -13,10 +13,10 @@ import recommendation.interfaces.PopularRecommender;
  *
  */
 public class PopularMovieRecommender extends PopularRecommender <Movie>  implements IMovieRecommender  {
-	
+
 	public PopularMovieRecommender (Movie [] movies, Rating [] ratings) {
 		super(ratings,movies);
-		
+
 	}
 	/**
 	 * @param int userId, int n
@@ -24,67 +24,42 @@ public class PopularMovieRecommender extends PopularRecommender <Movie>  impleme
 	 */
 	public ArrayList<Movie> recommend(int userId,int n, String genre){
 
-			
-		ArrayList <Movie> recommendedMovie = super.recommend(userId, n);
-			int genreCount = 0;
-			
-			for (int i = 0; i < recommendedMovie.size(); i++) {
-				String[] genres = recommendedMovie.get(i).getGenres();
-				for (int j = 0; j < genres.length; j++) {
-					if(genres[j].equals(genre)) {
-						genreCount++;
-					}
-				}
-			}
-			
-			ArrayList<Movie> returnedMovie = new ArrayList<Movie>();
-			
-			if (genreCount >= n) {
-				
-				ArrayList<Movie> recommended = new ArrayList<Movie>();
-				int count = 0;
-				
-				for (int i = 0; i < recommendedMovie.size(); i++) {
-					String[] genres = recommendedMovie.get(i).getGenres();
-					for (int j = 0; j < genres.length; j++) {
-						if(genres[j].equals(genre)) {
-							recommended.set(count, recommendedMovie.get(i)) ;
-							count++;
-						}
-					}
-					if(count == n) {
-						break;
-					}
-				}
-				
-				returnedMovie = recommended;
-				
-			} else if (genreCount <= n) {
-				
-				ArrayList<Movie> recommended = new ArrayList<Movie>();
-				int count = 0;
-				
-				for (int i = 0; i < recommendedMovie.size(); i++) {
-					String[] genres = recommendedMovie.get(i).getGenres();
-					for (int j = 0; j < genres.length; j++) {
-						if(genres[j].equals(genre)) {
-							recommended.set(count, recommendedMovie.get(i));
-							count++;
-						}
-					}
 
-					if(count == n) {
-						break;
-					}
+		ArrayList <Movie> recommendedMovie = super.recommend(userId, n);
+		//int genreCount = 0;
+
+		for (int i = 0; i < recommendedMovie.size(); i++) {
+			String[] genres = recommendedMovie.get(i).getGenres();
+			for (int j = 0; j < genres.length; j++) {
+				if(genres[j].equals(genre)) {
+					//genreCount++;
 				}
-				
-				returnedMovie = recommended;
-				
 			}
+		}
+
+		ArrayList<Movie> returnedMovie = new ArrayList<Movie>();
 		
-			return returnedMovie;
-		
+		ArrayList<Movie> recommended = new ArrayList<Movie>();
+		int count = 0;
+
+		for (int i = 0; i < recommendedMovie.size() && count < n; i++) {
+			String[] genres = recommendedMovie.get(i).getGenres();
+			for (int j = 0; j < genres.length; j++) {
+				if(genres[j].equals(genre)) {
+					recommended.add(recommendedMovie.get(i)) ;
+					count++;
+				}
+			}
+			if(count == n) {
+				break;
+			}
+		}
+
+		returnedMovie = recommended;
+
+		return returnedMovie;
+
 
 	}
-	
+
 }

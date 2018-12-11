@@ -94,22 +94,13 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 		return individualRatings;
 	}
 
-
-
-
 	public static int[] countRatingsByUsers(Rating [] ratings) {
-
 		int numberUsers=countUsers(ratings);
 		int [] ratingsByUsers= new int[numberUsers+1];
-
-
 		for(int i=0;i<ratings.length;i++) {
 			ratingsByUsers[ratings[i].getUserId()]++;
-
 		}
-
 		return ratingsByUsers;
-
 	}
 
 	/**
@@ -139,7 +130,6 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 	 * @return most similar other userID for each userID
 	 */
 	private static HashMap <Integer,Integer> mostSimilarUser (double [][] similarUsers){
-
 		//int [] similar= new int [similarUsers.length];
 		HashMap <Integer,Integer> similar= new HashMap <Integer,Integer>();
 
@@ -153,9 +143,7 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 					highestIndex = j+1;
 				}
 			}
-
 			similar.put(i, highestIndex);
-
 		}
 		return similar; 
 	}
@@ -180,7 +168,6 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 		
 			return recommended;
 		}
-
 		ArrayList<Rating> user1Movies = this.ratings.get(userId);
 		ArrayList<Rating> user2Movies = this.ratings.get(mostSimilar);
 		int ratedCount = 0;
@@ -194,17 +181,12 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 			}
 		}
 
-
 		int unratedCount = user2Movies.size() - ratedCount;
-
 		ArrayList <T> returnedItem = new ArrayList<T>();
 
-
 		if(unratedCount >= n) {
-
 			ArrayList <T> recommended = new ArrayList<T>();
 			int count = 0;
-
 			for (int i = 0; i < user2Movies.size(); i++) {
 				if(user2Movies.get(i).getMovieId() != -1) {
 					for (int j = 0; j < this.type.size(); j++) {
@@ -218,14 +200,12 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 					break;
 				}
 			}
-
 			returnedItem = recommended;
-
+			
 		}else if (unratedCount < n) {
 
 			ArrayList<T> recommended = new ArrayList<T>();
 			int count = 0;
-
 			for (int i = 0; i < user2Movies.size(); i++) {
 				if(user2Movies.get(i).getMovieId() != -1) {
 					for (int j = 0; j < this.type.size(); j++) {
@@ -239,13 +219,9 @@ public class PersonalizedRecommender <T extends Item> implements IRecommender<T>
 					break;
 				}
 			}
-
 			returnedItem = recommended;
-
 		}
-
 		return returnedItem;
-
 	}
 
 }

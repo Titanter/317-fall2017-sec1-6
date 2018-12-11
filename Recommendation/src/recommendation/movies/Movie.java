@@ -8,10 +8,11 @@
 
 package recommendation.movies;
 import recommendation.interfaces.Item;
+import recommendation.interfaces.Saveable;
 
 
 
-public class Movie implements Item {
+public class Movie implements Item, Saveable {
 	/**
 	 * @param name movie title
 	 * @param year release year
@@ -23,7 +24,7 @@ public class Movie implements Item {
 	private int year;
 	private int id;
 	private String [] genre;
-	
+	private String movieInfo;
 	/**
 	 * indexOf('[0-9])')
 	 * change movie year
@@ -50,7 +51,7 @@ public class Movie implements Item {
 			this.year = -1;
 		}
 		this.genre = info[2].split("[|]");
-		
+		this.movieInfo=movieInfo;
 	}
 	/**
 	 * 
@@ -103,4 +104,11 @@ public class Movie implements Item {
 		return false; 
 				
 }
+	 /**
+	   * @return data to save
+	   */
+	  public String toRawString() {
+		  String s = this.movieInfo;
+		  return s;
+	  }
 }
